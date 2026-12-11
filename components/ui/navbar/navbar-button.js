@@ -34,7 +34,13 @@ function NavbarButton(props) {
     );
   } else {
     return (
-      <Link key={`app000${props.index}`} href={targetPage} className="no-underline hover:font-normal text-inherit">
+      <Link
+        key={`app000${props.index}`}
+        href={targetPage}
+        aria-label={props.app}
+        aria-current={props.active ? 'page' : undefined}
+        className="no-underline hover:font-normal text-inherit"
+      >
         <motion.li
           onClick={() => props.showTerminal(false)}
           initial={{ opacity: 0, x: '50%', scale: 1.5 }}

@@ -3,22 +3,16 @@ import { BiVolumeFull, BiVolumeMute } from 'react-icons/bi';
 import Dropdown from './dropdown';
 import ThemeChanger from './theme-changer';
 import { BsReverseLayoutSidebarInsetReverse } from 'react-icons/bs';
-import useSound from 'use-sound';
-import { useEffect } from 'react';
+import { playSound } from '../../utils/sound';
 
 function TopBarElements(props) {
   let navPositionSwitch = props.navPosition === 'bottom' ? 'top' : 'bottom';
   let SoundIcon = props.soundState ? BiVolumeFull : BiVolumeMute;
 
-  useEffect(() => {
-    const audio = new window.AudioContext();
-    audio.resume();
-  }, []);
-
-  const [playOn] = useSound('sounds/lamp_on.mp3', { volume: 1.0 });
-  const [playOff] = useSound('sounds/lamp_off.mp3', { volume: 1.0 });
-  const [playMove] = useSound('sounds/move.flac', { volume: 1.0 });
-  const [playSun] = useSound('sounds/sun.flac', { volume: 1.0 });
+  const playOn = () => playSound('lamp_on.mp3');
+  const playOff = () => playSound('lamp_off.mp3');
+  const playMove = () => playSound('move.flac');
+  const playSun = () => playSound('sun.flac');
 
   return (
     <motion.div className="flex flex-col h-max content-center z-50 text-whitepalette">
@@ -42,7 +36,7 @@ function TopBarElements(props) {
           </Dropdown>
           <Dropdown
             dropdownElements={[
-              { name: 'Curriculum', link: 'cv/CV-Andrea_Poltronieri.pdf' },
+              { name: 'Curriculum', link: '/cv/CV-Andrea_Poltronieri.pdf' },
             ]}
           >
             Download

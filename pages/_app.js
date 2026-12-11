@@ -3,31 +3,23 @@ import '../styles/globals.css';
 import { ThemeProvider } from 'next-themes';
 import Head from 'next/head';
 import { Analytics } from '@vercel/analytics/react';
+import { grotesk, mono } from '../lib/fonts';
+import { SITE_NAME, SITE_URL, personJsonLd } from '../lib/site';
 
-const personSchema = {
+// Site-wide structured data: a WebSite plus the Person it is about.
+// Page-specific JSON-LD (ProfilePage, ScholarlyArticle, …) is added per page.
+const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Andrea Poltronieri',
-  url: 'https://andreapoltronieri.com',
-  jobTitle: 'Music Information Retrieval Researcher',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'University of Bologna',
-    url: 'https://www.unibo.it',
-  },
-  sameAs: [
-    'https://github.com/andreamust',
-    'https://orcid.org/0000-0003-3848-7574',
-    'https://www.linkedin.com/in/andrea-poltronieri21',
-    'https://scholar.google.com/citations?user=lmjUSxUAAAAJ&hl=en',
-  ],
-  knowsAbout: [
-    'Music Information Retrieval',
-    'Computational Musicology',
-    'Semantic Web',
-    'Ontology Engineering',
-    'Machine Learning',
-    'Artificial Intelligence',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE_URL}/#person` },
+    },
+    personJsonLd(),
   ],
 };
 
@@ -35,26 +27,23 @@ function MyApp({ Component, pageProps }) {
   return (
     <ThemeProvider defaultTheme="system" attribute="class">
       <Head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="robots" content="index, follow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Andrea Poltronieri" />
-        <meta name="theme-color" content="#000000" />
-        <link rel="icon" href="/images/favicon.ico" />
-        <link rel="apple-touch-icon" href="/images/favicon.ico" />
-        <meta property="og:site_name" content="Andrea Poltronieri" />
-        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@andpoltronieri" />
         <meta name="twitter:creator" content="@andpoltronieri" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </Head>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <div className={`${grotesk.variable} ${mono.variable} contents font-modern`}>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </div>
       <Analytics />
     </ThemeProvider>
   );

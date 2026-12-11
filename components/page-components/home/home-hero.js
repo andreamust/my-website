@@ -9,9 +9,10 @@ function HomeHero(props) {
           <div className="h-64 w-64 relative rounded-full overflow-hidden shadow-lg">
             <Image
               src="/images/AP_square.jpg"
-              alt="Andrea Poltronieri"
+              alt="Portrait of Andrea Poltronieri, music information retrieval researcher"
               fill
               style={{ objectFit: "cover", objectPosition: "center" }}
+              sizes="256px"
               priority={true}
             />
           </div>
@@ -23,6 +24,9 @@ function HomeHero(props) {
           <h2 className="text-3xl text-center circle-sketch-highlight font-modernMono text-cerise">
             MIR Researcher
           </h2>
+          <p className="font-modernMono text-sm text-center -mt-2">
+            Postdoc @ Music Technology Group · UPF Barcelona
+          </p>
           <HomeIcons />
         </div>
       </div>

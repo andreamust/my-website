@@ -31,7 +31,7 @@ const bios = {
       I&apos;m a postdoctoral researcher at the Music Technology Group (MTG) of
       the Pompeu Fabra University. I hold a Ph.D. in Computer Science and
       Engineering from the University of Bologna. My main research interest is
-      about Music Information Retrieval (MIR) and Computational Musicology.
+      in Music Information Retrieval (MIR) and Computational Musicology.
     </motion.p>
   ),
   3: (
@@ -43,9 +43,9 @@ const bios = {
     >
       I&apos;m a postdoctoral researcher at the Music Technology Group (MTG) of
       the Pompeu Fabra University. I hold a Ph.D. in Computer Science and
-      Engineering from the University of Bologna. My main reasearch interest is
-      about Music Information Retrieval (MIR) and Computational Musicology. More
-      specifically, I&apos;m interested in the developement of foundational
+      Engineering from the University of Bologna. My main research interest is
+      in Music Information Retrieval (MIR) and Computational Musicology. More
+      specifically, I&apos;m interested in the development of foundational
       models for music understanding.
     </motion.p>
   ),
@@ -58,9 +58,9 @@ const bios = {
     >
       I&apos;m a postdoctoral researcher at the Music Technology Group (MTG) of
       the Pompeu Fabra University. I hold a Ph.D. in Computer Science and
-      Engineering from the University of Bologna. My main reasearch interest is
-      about Music Information Retrieval (MIR) and Computational Musicology. More
-      specifically, I&apos;m interested in the developement of foundational
+      Engineering from the University of Bologna. My main research interest is
+      in Music Information Retrieval (MIR) and Computational Musicology. More
+      specifically, I&apos;m interested in the development of foundational
       models for music understanding, combining audio and symbolic
       representations. I&apos;m also a guitarist.
     </motion.p>

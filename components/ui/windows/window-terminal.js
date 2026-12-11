@@ -19,12 +19,12 @@ function WindowTerminal() {
 
   const commands = {
     whoami: 'Andrea Poltronieri',
-    whatdoido: 'I am a Ph.D. in Computer Science and Engineering',
+    whatdoido:
+      'Postdoctoral researcher in Music Information Retrieval at the Music Technology Group (UPF, Barcelona).',
     help: (
       <span>
         <strong>clear</strong> - clears the console. <br />
-        <strong>navigate &lt;PAGE&gt;</strong> - Navigate to a website&aposs;
-        page.
+        <strong>navigate &lt;PAGE&gt;</strong> - Navigate to a page of the website.
         <br />
         <strong>cd &lt;PAGE&gt;</strong> - Alias for navigate. <br />
         <strong>theme &lt;THEME&gt;</strong> - Changes the theme of the

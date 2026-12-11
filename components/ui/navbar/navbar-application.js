@@ -65,6 +65,7 @@ function NavApp(props) {
         whileFocus={{ scale: 1.2 }}
       >
         <Icon
+          aria-hidden="true"
           className="w-full h-full cursor-pointer"
           onMouseEnter={() => {
             setViewBaloon(props.appIndex);

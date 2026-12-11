@@ -2,7 +2,9 @@
 
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -10,26 +12,29 @@ const nextConfig = {
       },
     ],
   },
-  webpack: (config, options) => {
-    config.module.rules.push({
-      test: /\.mp3$/,
-      use: [
-        options.defaultLoaders.babel,
-        {
-          loader: 'file-loader',
-          options: {
-            name: '[name].[ext]',
-            outputPath: 'public/sounds/',
-          },
-        },
-      ],
-    });
-
-    return config;
+  async redirects() {
+    return [
+      // Old modal URLs (/publications?publication=<id>) now have real,
+      // indexable pages. 308 keeps any link equity they had.
+      {
+        source: '/publications',
+        has: [{ type: 'query', key: 'publication', value: '(?<id>.+)' }],
+        destination: '/publications/:id',
+        permanent: true,
+      },
+    ];
   },
-  i18n: {
-    locales: ['en'],
-    defaultLocale: 'en',
+  async headers() {
+    return [
+      {
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/sounds/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
   },
 };
 

@@ -1,9 +1,9 @@
 import ProjectsContent from './projects-content';
 
-function ProjectsLayout(props) {
+function ProjectsLayout({ projects }) {
   return (
     <div className="flex flex-col items-center pt-20 pb-32">
-      <ProjectsContent projects={props} />
+      <ProjectsContent projects={projects} />
     </div>
   );
 }

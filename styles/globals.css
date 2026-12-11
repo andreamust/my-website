@@ -2,19 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  .font-modernBold {
+    font-weight: 700;
+  }
+  .sr-only-focusable:focus {
+    @apply not-sr-only fixed top-2 left-2 z-[100] bg-lime text-blackpalette-900 px-3 py-2 rounded;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 @layer components {
-  @font-face {
-    font-family: 'modernist-bold';
-    src: url('../public/fonts/space/SpaceGrotesk-Bold.ttf');
-  }
-  @font-face {
-    font-family: 'modernist';
-    src: url('../public/fonts/space/SpaceGrotesk-Regular.ttf');
-  }
-  @font-face {
-    font-family: 'modernist-mono';
-    src: url('../public/fonts/space/SpaceMono-Regular.ttf');
-  }
   #__next {
     @apply grid h-screen  grid-rows-5 grid-cols-12 m-0 p-0 border-0;
   }
@@ -22,7 +28,7 @@
     @apply h-screen w-screen text-blackpalette-900 dark:text-greypalette-400 bg-whitepalette dark:bg-blackpalette-600;
   }
   main {
-    @apply h-screen w-screen pt-12 md:pt-9 selection:text-transparent overflow-y-auto overflow-x-hidden;
+    @apply h-screen w-screen pt-12 md:pt-9 overflow-y-auto overflow-x-hidden selection:bg-lime selection:text-blackpalette-900;
   }
   a {
     @apply underline text-cerise hover:font-bold;

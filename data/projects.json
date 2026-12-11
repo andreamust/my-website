@@ -4,7 +4,7 @@
       "title": "Decomposed Consonance-based Training for Improved Audio Chord Estimation",
       "short_title": "From Discord to Harmony",
       "link": "https://github.com/andreamust/consonance-ACE",
-      "description": "This paper introduces a method addressing annotator subjectivity and class imbalance in audio chord estimation (ACE). It proposes a consonance-informed distance metric, consonance-based label smoothing, and a decomposed model estimating root, bass and note activations separately. :contentReference[oaicite:1]{index=1}",
+      "description": "This paper introduces a method addressing annotator subjectivity and class imbalance in audio chord estimation (ACE). It proposes a consonance-informed distance metric, consonance-based label smoothing, and a decomposed model estimating root, bass and note activations separately.",
       "year": "2025",
       "type": "algorithm",
       "tags": [
@@ -22,7 +22,7 @@
       "title": "ChordSync: Conformer-Based Alignment of Chord Annotations to Music Audio",
       "short_title": "ChordSync",
       "link": "https://github.com/andreamust/ChordSync",
-      "description": "A novel conformer-based model to align chord annotations to audio without requiring weak pre-alignment, enabling large-scale use of crowd-sourced chord data and improved chord estimation. :contentReference[oaicite:0]{index=0}",
+      "description": "A novel conformer-based model to align chord annotations to audio without requiring weak pre-alignment, enabling large-scale use of crowd-sourced chord data and improved chord estimation.",
       "year": "2024",
       "type": "algorithm",
       "tags": [

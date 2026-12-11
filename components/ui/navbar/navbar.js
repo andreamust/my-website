@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import NavbarButton from './navbar-button';
 
 const apps = [
@@ -10,8 +11,12 @@ const apps = [
 ];
 
 function Navbar(props) {
+  const { pathname } = useRouter();
+  const isActive = (app) =>
+    app === 'Home' ? pathname === '/' : pathname.startsWith(`/${app.toLowerCase()}`);
   return (
-    <header
+    <nav
+      aria-label="Main"
       className={
         'sticky inset-0 z-50 pb-2 ' +
         (props.position === 'bottom'
@@ -34,11 +39,12 @@ function Navbar(props) {
               navPosition={props.position}
               terminal={props.terminal}
               showTerminal={props.showTerminal}
+              active={isActive(app)}
             />
           );
         })}
       </ul>
-    </header>
+    </nav>
   );
 }
 

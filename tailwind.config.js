@@ -10,9 +10,9 @@ module.exports = {
         xs: '2px',
       },
       fontFamily: {
-        modern: ['modernist', 'sans-serif'],
-        modernBold: ['modernist-bold', 'sans-serif'],
-        modernMono: ['modernist-mono', 'sans-serif'],
+        modern: ['var(--font-grotesk)', 'system-ui', 'sans-serif'],
+        modernBold: ['var(--font-grotesk)', 'system-ui', 'sans-serif'],
+        modernMono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
         // PALETTE

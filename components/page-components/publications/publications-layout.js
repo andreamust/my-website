@@ -1,16 +1,10 @@
-import { lazy, Suspense } from 'react';
-import Spinner from '../../utils/spinner';
+import PublicationsContent from './publications-content';
 
-const PublicationsContent = lazy(() => import('./publications-content'));
-const renderLoader = () => <Spinner />;
-
-function PublicationsLayout(props) {
+function PublicationsLayout({ publications }) {
   return (
-    <Suspense fallback={renderLoader()}>
-      <div className="flex flex-col items-center pt-20 pb-32">
-        <PublicationsContent publications={props.publications} />
-      </div>
-    </Suspense>
+    <div className="flex flex-col items-center pt-24 pb-32">
+      <PublicationsContent publications={publications} />
+    </div>
   );
 }
 
