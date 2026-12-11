@@ -6,9 +6,9 @@ function HomeBio() {
   const [rangeval, setRangeval] = useState(2);
   return (
     <Fragment>
-      <div className="relative w-8/12 md:w-auto">
-        <label htmlFor="customRange1" className="form-label font-modern">
-          Bio length
+      <div className="relative w-full max-w-sm flex items-center gap-3 font-modernMono text-xs">
+        <label htmlFor="customRange1" className="whitespace-nowrap">
+          bio length
         </label>
         <input
           type="range"
@@ -29,7 +29,7 @@ function HomeBio() {
           onChange={(event) => setRangeval(event.target.value)}
         />
       </div>
-      <div className="justify-center mb-10 w-11/12 lg:w-9/12 xl:w-7/12 min-h-[6rem]">
+      <div className="justify-center pt-5 w-full min-h-[6rem]">
         <div className="text-center text-lg">{bios[rangeval]}</div>
       </div>
     </Fragment>

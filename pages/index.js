@@ -1,6 +1,7 @@
 import HomeHero from '../components/page-components/home/home-hero';
 import HomeBio from '../components/page-components/home/home-bio';
 import Seo from '../components/seo/seo';
+import { getPublications } from '../lib/content';
 import { SITE_NAME, SITE_URL, TAGLINE, DEFAULT_DESCRIPTION } from '../lib/site';
 
 const profileJsonLd = {
@@ -13,7 +14,7 @@ const profileJsonLd = {
   isPartOf: { '@id': `${SITE_URL}/#website` },
 };
 
-function Home() {
+function Home({ latest }) {
   return (
     <>
       <Seo
@@ -24,11 +25,25 @@ function Home() {
         type="profile"
         jsonLd={profileJsonLd}
       />
-      <HomeHero>
+      <HomeHero latest={latest}>
         <HomeBio />
       </HomeHero>
     </>
   );
+}
+
+export async function getStaticProps() {
+  const pubs = await getPublications();
+  return {
+    props: {
+      latest: pubs.slice(0, 3).map((p) => ({
+        id: p.id,
+        title: p.title,
+        year: p.year,
+        venue: p['container-title'] || 'Forthcoming',
+      })),
+    },
+  };
 }
 
 export default Home;

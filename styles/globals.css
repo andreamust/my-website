@@ -55,6 +55,20 @@
     @apply font-modernBold text-blackpalette-900 dark:text-cerise;
   }
 
+  /* Desktop wallpaper: lime & cerise glows over a dot grid. */
+  body {
+    background-image: radial-gradient(ellipse 55% 45% at 12% 8%, rgb(181 245 20 / 0.22), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 92% 88%, rgb(201 44 172 / 0.16), transparent 60%),
+      radial-gradient(rgb(12 14 7 / 0.08) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image: radial-gradient(ellipse 55% 45% at 12% 8%, rgb(181 245 20 / 0.12), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 92% 88%, rgb(201 44 172 / 0.18), transparent 60%),
+      radial-gradient(rgb(255 253 253 / 0.06) 1px, transparent 1px);
+  }
+
   /* Hide scrollbar for Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
     display: none;

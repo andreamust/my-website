@@ -10,12 +10,12 @@ function ProjectsContent({ projects }) {
       {projects.map((project) => (
         <li
           key={project.slug}
-          className="w-full border-blackpalette-900 dark:border-lime border-[1.5px] rounded overflow-hidden"
+          className="w-full rounded-xl overflow-hidden border border-blackpalette-900/10 dark:border-white/10 bg-whitepalette/70 dark:bg-blackpalette-900/50 backdrop-blur-md hover:border-cerise hover:-translate-y-0.5 hover:shadow-lg transition"
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4">
             <Link href={`/projects/${project.slug}`} className="w-full sm:w-36 h-36 flex-shrink-0 relative" tabIndex={-1} aria-hidden="true">
               <Image
-                className="object-cover rounded"
+                className="object-cover rounded-lg bg-white"
                 src={project.image}
                 alt=""
                 fill

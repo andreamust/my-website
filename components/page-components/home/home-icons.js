@@ -2,9 +2,9 @@ import { FaGithub, FaLinkedinIn, FaOrcid } from "react-icons/fa";
 import { SiGooglescholar } from "react-icons/si";
 import Link from "next/link";
 
-function HomeIcons() {
+function HomeIcons({ className = "justify-center pt-6" }) {
   return (
-    <div className="flex flex-row justify-center align-middle items-center gap-6 pt-6">
+    <div className={`flex flex-row items-center gap-6 ${className}`}>
       <Link href={"https://github.com/andreamust"} target="_blank" rel="me noopener noreferrer" aria-label="Link to GitHub account">
         <FaGithub aria-hidden="true" className="h-8 w-8 cursor-zoom-in drop-shadow-lg text-black dark:text-whitepalette" />
       </Link>

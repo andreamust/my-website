@@ -33,19 +33,18 @@ function PublicationsContent({ publications }) {
           <h2 id={`y-${year}`} className="text-2xl self-center font-bold circle-sketch-highlight">
             {year}
           </h2>
-          <ol className="list-none flex flex-col gap-8">
+          <ol className="list-none flex flex-col gap-4">
             {byYear[year].map((pub) => (
-              <li key={pub.id} className="flex flex-row gap-7 items-center">
+              <li key={pub.id}>
                 <Link
                   href={`/publications/${pub.id}`}
-                  aria-label={`Details of “${pub.title}”`}
-                  className="flex-none"
+                  className="group flex gap-4 items-start no-underline hover:font-normal rounded-xl border border-blackpalette-900/10 dark:border-white/10 bg-whitepalette/70 dark:bg-blackpalette-900/50 backdrop-blur-md p-4 md:p-5 hover:border-cerise hover:-translate-y-0.5 hover:shadow-lg transition"
                 >
-                  <MdZoomOutMap aria-hidden="true" className="w-6 h-6 fill-cerise hover:scale-150 transform transition duration-500 ease-in-out" />
+                  <MdZoomOutMap aria-hidden="true" className="flex-none mt-1 w-5 h-5 fill-cerise group-hover:scale-125 transition-transform" />
+                  <p className="font-modern">
+                    <HighlightedCitation text={pub.citations.apa} title={pub.title} />
+                  </p>
                 </Link>
-                <p className="font-modern">
-                  <HighlightedCitation text={pub.citations.apa} title={pub.title} />
-                </p>
               </li>
             ))}
           </ol>

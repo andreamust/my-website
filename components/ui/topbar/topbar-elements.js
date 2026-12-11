@@ -4,6 +4,7 @@ import Dropdown from './dropdown';
 import ThemeChanger from './theme-changer';
 import { BsReverseLayoutSidebarInsetReverse } from 'react-icons/bs';
 import { playSound } from '../../utils/sound';
+import Clock from './clock';
 
 function TopBarElements(props) {
   let navPositionSwitch = props.navPosition === 'bottom' ? 'top' : 'bottom';
@@ -15,8 +16,8 @@ function TopBarElements(props) {
   const playSun = () => playSound('sun.flac');
 
   return (
-    <motion.div className="flex flex-col h-max content-center z-50 text-whitepalette">
-      <div className=" flex flex-row ml-3 mr-5 justify-between z-50">
+    <motion.div className="flex flex-col h-max content-center z-50 text-whitepalette text-sm">
+      <div className="flex flex-row items-center ml-1 mr-4 justify-between z-50">
         <div className="invisible md:visible flex-row gap-3 justify-center pl-3 ">
           <Dropdown
             dropdownElements={[
@@ -42,7 +43,7 @@ function TopBarElements(props) {
             Download
           </Dropdown>
         </div>
-        <div className="flex flex-row gap-4">
+        <div className="flex flex-row items-center gap-4">
           <button
             onClick={() => {
               props.soundHandler(!props.soundState);
@@ -50,7 +51,7 @@ function TopBarElements(props) {
             }}
             aria-label="Toggle sound"
           >
-            <SoundIcon className="h-8 w-8 md:h-6 md:w-6" />
+            <SoundIcon className="h-7 w-7 md:h-5 md:w-5" />
           </button>
           <button
             onClick={() => {
@@ -60,7 +61,7 @@ function TopBarElements(props) {
             aria-label="Change navbar position"
           >
             <BsReverseLayoutSidebarInsetReverse
-              className={`h-8 w-8 md:h-6 md:w-6 md:inline hidden ${
+              className={`h-7 w-7 md:h-5 md:w-5 md:inline hidden ${
                 navPositionSwitch === 'bottom'
                   ? ''
                   : 'rotate-90 transition-shadow'
@@ -75,6 +76,7 @@ function TopBarElements(props) {
           >
             <ThemeChanger />
           </button>
+          <Clock />
         </div>
       </div>
     </motion.div>

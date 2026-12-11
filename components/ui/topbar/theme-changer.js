@@ -14,7 +14,7 @@ function ThemeChanger() {
     <DarkModeSwitch
       checked={checkedTheme}
       onChange={toggleDarkMode}
-      size={25}
+      size={20}
       moonColor="#FFFDFD"
       sunColor="#FFFDFD"
     />

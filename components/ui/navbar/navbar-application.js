@@ -24,7 +24,7 @@ function NavApp(props) {
   return (
     <div
       className={
-        'flex gap-5 flex-none w-10 h-10 items-center ' +
+        'relative flex gap-5 flex-none w-9 h-9 items-center ' +
         (props.navPosition === 'bottom'
           ? 'flex-col place-content-end'
           : 'flex-row place-content-end')
@@ -66,7 +66,7 @@ function NavApp(props) {
       >
         <Icon
           aria-hidden="true"
-          className="w-full h-full cursor-pointer"
+          className="w-full h-full cursor-pointer text-blackpalette-900 dark:text-whitepalette"
           onMouseEnter={() => {
             setViewBaloon(props.appIndex);
           }}
@@ -75,6 +75,12 @@ function NavApp(props) {
           }}
         />
       </motion.div>
+      <span
+        aria-hidden="true"
+        className={`absolute ${
+          props.navPosition === 'bottom' ? '-bottom-1.5' : '-right-2 top-1/2 -translate-y-1/2'
+        } h-1 w-1 rounded-full bg-cerise transition-opacity ${props.active ? 'opacity-100' : 'opacity-0'}`}
+      />
     </div>
   );
 }

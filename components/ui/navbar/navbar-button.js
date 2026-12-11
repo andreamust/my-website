@@ -56,6 +56,7 @@ function NavbarButton(props) {
             appName={props.app}
             appIndex={props.index}
             navPosition={props.navPosition}
+            active={props.active}
           />
         </Link>
       </motion.li>
