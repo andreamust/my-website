@@ -13,7 +13,7 @@ function Dropdown(props) {
     setIsOpen(false);
     if (element.link) {
       // If a link is provided, navigate to it
-      window.location.href = element.link;
+      window.location.assign(element.link);
     } else if (element.handler) {
       // If a handler function is provided, call it
       element.handler(element.state);

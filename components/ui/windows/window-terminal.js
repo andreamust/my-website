@@ -1,7 +1,7 @@
 import { ReactTerminal } from 'react-terminal';
 import { useRouter } from 'next/router';
 import themes from './terminal/terminal-themes';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 function WindowTerminal() {
   const router = useRouter();
@@ -9,13 +9,15 @@ function WindowTerminal() {
   const validPages = ['home', 'resume', 'projects', 'publications', 'contact'];
 
   // theme changer
-  let [theme, setTheme] = useState('dark');
-  useEffect(() => {
-    const theme = window.localStorage.getItem('theme');
-    if (theme) {
-      setTheme(theme);
+  // The terminal is only ever rendered client-side (dynamic, ssr:false),
+  // so reading localStorage during initialisation is safe.
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem('theme') || 'dark';
+    } catch {
+      return 'dark';
     }
-  }, []);
+  });
 
   const commands = {
     whoami: 'Andrea Poltronieri',

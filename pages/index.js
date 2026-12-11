@@ -1,7 +1,7 @@
 import HomeHero from '../components/page-components/home/home-hero';
 import HomeBio from '../components/page-components/home/home-bio';
 import Seo from '../components/seo/seo';
-import { SITE_URL, TAGLINE, DEFAULT_DESCRIPTION } from '../lib/site';
+import { SITE_NAME, SITE_URL, TAGLINE, DEFAULT_DESCRIPTION } from '../lib/site';
 
 const profileJsonLd = {
   '@context': 'https://schema.org',
@@ -18,6 +18,7 @@ function Home() {
     <>
       <Seo
         title={TAGLINE}
+        fullTitle={`${SITE_NAME} · ${TAGLINE}`}
         description={DEFAULT_DESCRIPTION}
         path="/"
         type="profile"

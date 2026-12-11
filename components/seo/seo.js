@@ -12,6 +12,7 @@ import {
  */
 function Seo({
   title,
+  fullTitle: fullTitleOverride,
   description = DEFAULT_DESCRIPTION,
   path = '/',
   image = DEFAULT_OG_IMAGE,
@@ -20,7 +21,8 @@ function Seo({
   noindex = false,
   children,
 }) {
-  const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+  const fullTitle =
+    fullTitleOverride || (title ? `${title} · ${SITE_NAME}` : SITE_NAME);
   const url = absoluteUrl(path);
 
   return (
