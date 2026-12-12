@@ -2,7 +2,6 @@ import dynamic from 'next/dynamic';
 import { Fragment, useState } from 'react';
 import Navbar from '../navbar/navbar';
 import TopBar from '../topbar/topbar';
-import { SoundContext } from '../../utils/sound-context';
 
 // The terminal (react-terminal + window chrome) is only downloaded when the
 // visitor actually opens it.
@@ -27,9 +26,7 @@ function Layout(props) {
         soundHandler={setSound}
       />
       {terminal && <Terminal terminal={terminal} showTerminal={showTerminal} />}
-      <SoundContext.Provider value={sound}>
-        <main id="content">{props.children}</main>
-      </SoundContext.Provider>
+      <main id="content">{props.children}</main>
       <Navbar
         position={navPosition}
         terminal={terminal}
