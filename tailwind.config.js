@@ -6,8 +6,6 @@ module.exports = {
   ],
   theme: {
     extend: {
-      // Space Grotesk Medium carries all emphasis.
-      fontWeight: { bold: '500' },
       backdropBlur: {
         xs: '2px',
       },
@@ -25,8 +23,8 @@ module.exports = {
           900: '#0C0E07',
         },
         lime: '#B5F514',
-        ink: '#131512',
-        paper: '#FAFAF7',
+        ink: '#26292B',
+        paper: '#FFFDFD',
         'cerise-light': '#EC6BD3',
         cerise: '#C92CAC',
         greypalette: {

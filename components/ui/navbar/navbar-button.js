@@ -1,56 +1,57 @@
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import NavApp from './navbar-application';
+import { GiBookshelf } from 'react-icons/gi';
+import { IoSchoolOutline } from 'react-icons/io5';
+import {
+  RiHome2Line,
+  RiCodeSSlashFill,
+  RiChat4Line,
+  RiTerminalLine,
+} from 'react-icons/ri';
 
-function NavbarButton(props) {
-  const targetPage = props.app === 'Home' ? '/' : `/${props.app.toLowerCase()}`;
+const ICONS = {
+  Home: RiHome2Line,
+  Resume: IoSchoolOutline,
+  Projects: RiCodeSSlashFill,
+  Publications: GiBookshelf,
+  Contact: RiChat4Line,
+  Terminal: RiTerminalLine,
+};
 
-  if (props.app === 'Terminal') {
+function NavbarButton({ app, active, terminal, showTerminal }) {
+  const Icon = ICONS[app];
+  const className = `flex flex-col items-center justify-center gap-1 w-full md:w-24 h-14 rounded-md no-underline text-[11px] sm:text-xs ${
+    active
+      ? 'bg-lime text-blackpalette-900 dark:text-blackpalette-900'
+      : 'text-blackpalette-900 dark:text-whitepalette hover:bg-whitepalette/60 dark:hover:bg-white/10'
+  }`;
+  const content = (
+    <>
+      <Icon aria-hidden="true" className="h-6 w-6" />
+      {app}
+    </>
+  );
+
+  if (app === 'Terminal') {
     return (
-      <motion.li
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-        className="md:flex flex-col flex-none w-10 h-10 items-center justify-center hidden text-blackpalette-900"
-      >
-        <button
-          onClick={() => props.showTerminal(!props.terminal)}
-          aria-label="Open terminal"
-        >
-          <NavApp
-            appName={props.app}
-            appIndex={props.index}
-            navPosition={props.navPosition}
-            key={`app${props.index}`}
-          />
+      <li className="hidden md:block">
+        <button type="button" onClick={() => showTerminal(!terminal)} aria-pressed={terminal} className={className}>
+          {content}
         </button>
-      </motion.li>
-    );
-  } else {
-    return (
-      <motion.li
-        onClick={() => props.showTerminal(false)}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-        className="flex flex-col flex-none w-10 h-10 items-center justify-center text-blackpalette-900"
-      >
-        <Link
-          href={targetPage}
-          aria-label={props.app}
-          aria-current={props.active ? 'page' : undefined}
-          className="no-underline hover:font-normal text-inherit"
-        >
-          <NavApp
-            appName={props.app}
-            appIndex={props.index}
-            navPosition={props.navPosition}
-            active={props.active}
-          />
-        </Link>
-      </motion.li>
+      </li>
     );
   }
+  return (
+    <li className="flex-1 md:flex-none">
+      <Link
+        href={app === 'Home' ? '/' : `/${app.toLowerCase()}`}
+        onClick={() => showTerminal(false)}
+        aria-current={active ? 'page' : undefined}
+        className={className}
+      >
+        {content}
+      </Link>
+    </li>
+  );
 }
 
 export default NavbarButton;

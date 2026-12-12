@@ -13,9 +13,7 @@ function Resume(props) {
         description="Resume of Andrea Poltronieri: ML Music Data Scientist at Apple, music information retrieval researcher, PhD in Computer Science and Engineering (University of Bologna), previously postdoc at the Music Technology Group (UPF)."
         path="/resume"
       />
-      <PageTitle title="Resume" wide>
-        <a href="/cv/CV-Andrea_Poltronieri.pdf">Download the PDF</a>
-      </PageTitle>
+      <PageTitle title="Resume" wide />
       <ResumeNetwork resume={resume} />
       {/* Phones: the same entries as a plain list. */}
       <div className="md:hidden flex flex-col gap-12 px-6 pt-4 pb-32">

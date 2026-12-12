@@ -1,10 +1,8 @@
-import { motion } from 'framer-motion';
 import { BiVolumeFull, BiVolumeMute } from 'react-icons/bi';
 import Dropdown from './dropdown';
 import ThemeChanger from './theme-changer';
 import { BsReverseLayoutSidebarInsetReverse } from 'react-icons/bs';
 import { playSound } from '../../utils/sound';
-import Clock from './clock';
 
 function TopBarElements(props) {
   let navPositionSwitch = props.navPosition === 'bottom' ? 'top' : 'bottom';
@@ -16,7 +14,7 @@ function TopBarElements(props) {
   const playSun = () => playSound('sun.flac');
 
   return (
-    <motion.div className="flex flex-col h-max content-center z-50 text-whitepalette text-sm">
+    <div className="flex flex-col h-max content-center z-50 text-whitepalette text-sm">
       <div className="flex flex-row items-center ml-1 mr-4 justify-between z-50">
         <div className="invisible md:visible flex-row gap-3 justify-center pl-3 ">
           <Dropdown
@@ -76,10 +74,9 @@ function TopBarElements(props) {
           >
             <ThemeChanger />
           </button>
-          <Clock />
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

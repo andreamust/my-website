@@ -11,8 +11,8 @@ const BIOS = [
 function HomeBio() {
   const [level, setLevel] = useState(2);
   return (
-    <div>
-      <label className="flex items-center gap-4 text-sm text-blackpalette-600 dark:text-greypalette-600">
+    <div className="mt-10">
+      <label className="flex items-center gap-4 text-sm">
         Bio length
         <input
           type="range"
@@ -20,11 +20,10 @@ function HomeBio() {
           max={BIOS.length - 1}
           value={level}
           onChange={(e) => setLevel(Number(e.target.value))}
-          className="bio-range w-40"
+          className="bio-range w-44"
         />
       </label>
-      {/* Tall enough for the longest bio, so the page never jumps. */}
-      <p className="mt-4 min-h-[15rem] sm:min-h-[11.5rem] lg:min-h-[13.5rem] xl:min-h-[12rem] max-w-prose text-lg leading-relaxed" aria-live="polite">
+      <p className="mt-5 text-lg leading-relaxed" aria-live="polite">
         {BIOS[level]}
       </p>
     </div>

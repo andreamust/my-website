@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Seo from '../../components/seo/seo';
-import StaticWindow from '../../components/ui/windows/static-window';
 import ProjectLinks from '../../components/page-components/projects/project-links';
 import { displayTitle } from '../../components/page-components/projects/projects-content';
 import { getProjects } from '../../lib/content';
@@ -11,61 +10,51 @@ function ProjectPage({ project }) {
   const path = `/projects/${project.slug}`;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': project.type === 'dataset' ? 'Dataset' : 'SoftwareSourceCode',
+    '@type': ['dataset', 'benchmark'].includes(project.type) ? 'Dataset' : 'SoftwareSourceCode',
     name: project.title,
     alternateName: displayTitle(project.short_title),
     description: project.description,
     url: `${SITE_URL}${path}`,
-    codeRepository: project.link || undefined,
+    [project.link ? 'codeRepository' : 'sameAs']: project.link || project.zenodo,
     keywords: project.tags?.join(', '),
     dateCreated: project.year,
     creator: { '@id': `${SITE_URL}/#person` },
-    image: absoluteUrl(project.image),
+    image: project.image ? absoluteUrl(project.image) : undefined,
   };
 
   return (
     <>
       <Seo
-        title={`${displayTitle(project.short_title)} — ${project.title}`}
+        title={`${displayTitle(project.short_title)}: ${project.title}`}
         description={project.description.slice(0, 160)}
         path={path}
-        image={absoluteUrl(project.image)}
+        image={project.image ? absoluteUrl(project.image) : undefined}
         jsonLd={jsonLd}
       />
-      <StaticWindow title={displayTitle(project.short_title)} closeHref="/projects">
-        <nav aria-label="Breadcrumb" className="text-sm font-modernMono">
-          <Link href="/projects">← All projects</Link>
-        </nav>
-        <h1 className="text-3xl md:text-4xl leading-tight tracking-tight font-modernBold">
-          {project.title}
-        </h1>
-        <div className="relative w-full aspect-[2/1] bg-white rounded">
+      <article className="mx-auto w-full max-w-3xl px-6 pt-10 pb-32">
+        <Link href="/projects">All projects</Link>
+        <h1 className="mt-6 text-3xl leading-tight">{displayTitle(project.short_title)}</h1>
+        <p className="mt-1 text-lg">{project.title}</p>
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          <span>
+            {project.type}, {project.year}
+          </span>
+          <ProjectLinks project={project} />
+        </p>
+        <p className="mt-6 leading-relaxed">{project.description}</p>
+        {project.image && (
           <Image
             src={project.image}
             alt={project.image_caption || `Overview of ${project.title}`}
-            fill
-            sizes="(min-width: 1280px) 50vw, 90vw"
+            width={1440}
+            height={720}
+            sizes="(min-width: 768px) 720px, 90vw"
             loading="eager"
-            fetchPriority="high"
-            className="object-contain rounded"
+            className="mt-8 w-full h-auto bg-white"
           />
-        </div>
-        <h2 className="text-lg font-modernBold pt-3">Year</h2>
-        <p >{project.year}</p>
-        <h2 className="text-lg font-modernBold pt-3">Description</h2>
-        <p className="leading-relaxed">{project.description}</p>
-        {project.tags && (
-          <ul className="list-none flex flex-wrap gap-2" aria-label="Topics">
-            {project.tags.map((t) => (
-              <li key={t} className="font-modernMono text-xs border border-blackpalette-900/20 dark:border-white/20 px-2 py-1 rounded">
-                {t}
-              </li>
-            ))}
-          </ul>
         )}
-        <h2 className="text-lg font-modernBold pt-3">Links</h2>
-        <ProjectLinks project={project} size="w-10 h-10" />
-      </StaticWindow>
+        {project.tags && <p className="mt-8 text-sm">Topics: {project.tags.join(', ')}</p>}
+      </article>
     </>
   );
 }

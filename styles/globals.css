@@ -4,11 +4,11 @@
 
 @layer base {
   .font-modernBold {
-    font-weight: 500;
+    font-weight: 700;
   }
   strong,
   b {
-    font-weight: 500;
+    font-weight: 700;
   }
   .sr-only-focusable:focus {
     @apply not-sr-only fixed top-2 left-2 z-[100] bg-lime text-blackpalette-900 px-3 py-2 rounded;
@@ -76,29 +76,30 @@
 
   .bio-range {
     appearance: none;
-    height: 20px;
-    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    height: 12px;
+    border-radius: 4px;
+    background: #b5f514;
     cursor: pointer;
   }
   .bio-range::-webkit-slider-thumb {
     appearance: none;
-    height: 14px;
-    width: 14px;
-    border-radius: 9999px;
-    background: #c92cac;
+    height: 20px;
+    width: 12px;
+    border-radius: 3px;
+    background: #0c0e07;
   }
   .bio-range::-moz-range-thumb {
-    height: 14px;
-    width: 14px;
+    height: 20px;
+    width: 12px;
     border: 0;
-    border-radius: 9999px;
-    background: #c92cac;
+    border-radius: 3px;
+    background: #0c0e07;
   }
   .dark .bio-range::-webkit-slider-thumb {
-    background: #b5f514;
+    background: #fffdfd;
   }
   .dark .bio-range::-moz-range-thumb {
-    background: #b5f514;
+    background: #fffdfd;
   }
 
   :focus-visible {

@@ -1,6 +1,84 @@
 {
   "projects": [
     {
+      "title": "MusicXML tokeniser for music language models",
+      "short_title": "MxlTok",
+      "link": "https://github.com/andreamust/MxlTok",
+      "description": "MxlTok turns MusicXML scores into token sequences for language models, and decodes the sequences back into MusicXML. It is the official tokeniser of our ISMIR 2026 paper, which compares MusicXML with MIDI and ABC representations across 26 models.",
+      "year": "2026",
+      "type": "library",
+      "tags": [
+        "music information retrieval",
+        "MusicXML",
+        "tokenisation",
+        "symbolic music",
+        "language models"
+      ],
+      "paper": "https://arxiv.org/abs/2610.34247"
+    },
+    {
+      "title": "Platform for human evaluation of generative models",
+      "short_title": "PANEL",
+      "link": "https://github.com/matteospanio/panel",
+      "description": "PANEL is an open-source, self-hosted web platform for studies where people rate or compare the outputs of AI models. Studies are written in the browser and shared as a single link, with audio, video, image and text stimuli, and the results are analysed online.",
+      "year": "2026",
+      "type": "software",
+      "tags": [
+        "human evaluation",
+        "generative models",
+        "listening tests",
+        "open source"
+      ],
+      "paper": "https://arxiv.org/abs/2609.31392"
+    },
+    {
+      "title": "LilyPond benchmark for large language models",
+      "short_title": "LilyBench",
+      "link": "https://github.com/CSCPadova/lilybench",
+      "description": "LilyBench evaluates how well large language models generate and understand music written in LilyPond. It includes a 200-prompt generation suite and ten understanding tasks, covering syntax, metadata, structure and music recognition.",
+      "year": "2026",
+      "type": "benchmark",
+      "tags": [
+        "LilyPond",
+        "symbolic music",
+        "large language models",
+        "benchmark"
+      ],
+      "paper": "https://arxiv.org/abs/2606.08722",
+      "zenodo": "https://zenodo.org/records/20267079",
+      "demo": "https://cscpadova.github.io/lilybench/"
+    },
+    {
+      "title": "Human-written questions for music understanding",
+      "short_title": "HumMusQA",
+      "description": "HumMusQA is a dataset of 320 multiple-choice questions, written and validated by musically trained experts, that tests whether large audio-language models can perceive and interpret music.",
+      "year": "2026",
+      "type": "dataset",
+      "tags": [
+        "music information retrieval",
+        "audio-language models",
+        "question answering",
+        "benchmark"
+      ],
+      "paper": "https://aclanthology.org/2026.nlp4musa-1.9/",
+      "zenodo": "https://zenodo.org/records/18462523"
+    },
+    {
+      "title": "Open music audio representation model",
+      "short_title": "OMAR-RQ",
+      "link": "https://github.com/MTG/omar-rq",
+      "description": "OMAR-RQ is an open foundation model for music audio, trained with self-supervision through masked token prediction. Its representations can be used for tasks such as music tagging, pitch estimation, chord recognition, beat tracking, segmentation and difficulty estimation.",
+      "year": "2025",
+      "type": "model",
+      "tags": [
+        "music information retrieval",
+        "foundation models",
+        "self-supervised learning",
+        "audio"
+      ],
+      "paper": "https://arxiv.org/abs/2507.03482"
+    },
+    {
       "title": "Decomposed Consonance-based Training for Improved Audio Chord Estimation",
       "short_title": "From Discord to Harmony",
       "link": "https://github.com/andreamust/consonance-ACE",
@@ -19,7 +97,7 @@
       "paper": "https://arxiv.org/abs/2509.01588"
     },
     {
-      "title": "ChordSync: Conformer-Based Alignment of Chord Annotations to Music Audio",
+      "title": "Conformer-Based Alignment of Chord Annotations to Music Audio",
       "short_title": "ChordSync",
       "link": "https://github.com/andreamust/ChordSync",
       "description": "A novel conformer-based model to align chord annotations to audio without requiring weak pre-alignment, enabling large-scale use of crowd-sourced chord data and improved chord estimation.",
@@ -37,9 +115,24 @@
       "paper": "https://arxiv.org/abs/2408.00674"
     },
     {
+      "title": "Ontology learning with large language models",
+      "short_title": "NeOn-GPT",
+      "link": "https://github.com/andreamust/NEON-GPT",
+      "description": "NeOn-GPT is a pipeline that uses large language models to draft ontologies by following the NeOn methodology, from requirements and competency questions to the formal model.",
+      "year": "2024",
+      "type": "software",
+      "tags": [
+        "ontologies",
+        "large language models",
+        "knowledge engineering",
+        "Semantic Web"
+      ],
+      "paper": "https://doi.org/10.1007/978-3-031-78952-6_4"
+    },
+    {
       "title": "The website you are looking at",
       "short_title": "this_website",
-      "link": "https://github.com/andreamust/website/",
+      "link": "https://github.com/andreamust/my-website",
       "description": "This website is a collection of resources, tools, and datasets for music research and development. It has been developed in Next.js, and most of the components were developed from scratch. Still a work in progress!",
       "year": "2023",
       "type": "website",

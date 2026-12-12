@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import ProjectsLayout from '../../components/page-components/projects/projects-layout';
+import ProjectsContent from '../../components/page-components/projects/projects-content';
 import PageTitle from '../../components/ui/layout/page-title';
 import Seo from '../../components/seo/seo';
 import { getProjects } from '../../lib/content';
@@ -19,11 +19,11 @@ function Projects({ projects }) {
     <>
       <Seo
         title="Projects"
-        description="Research software and datasets by Andrea Poltronieri: audio chord estimation (ChordSync, consonance-based ACE), music knowledge graphs (ChoCo, Harmory) and more."
+        description="Research software and datasets by Andrea Poltronieri: MusicXML tokenisation (MxlTok), audio chord estimation (ChordSync), music foundation models (OMAR-RQ), music knowledge graphs (ChoCo, Harmory) and more."
         path="/projects"
       />
       <PageTitle title="Projects" />
-      <ProjectsLayout projects={projects} />
+      <ProjectsContent projects={projects} />
     </>
   );
 }

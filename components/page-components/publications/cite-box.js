@@ -1,55 +1,45 @@
 import { useState } from 'react';
+import CopyButton from './copy-button';
 
 const FORMATS = [
+  { key: 'bibtex', label: 'BibTeX', file: 'bib' },
   { key: 'apa', label: 'APA' },
-  { key: 'bibtex', label: 'BibTeX' },
-  { key: 'ris', label: 'RIS' },
+  { key: 'ris', label: 'RIS', file: 'ris' },
 ];
 
-const baseBtn = 'text-sm font-modernMono py-1.5 px-3 rounded-md border transition-colors duration-200';
-
-function CiteBox({ citations }) {
+function CiteBox({ id, citations }) {
   const [format, setFormat] = useState('bibtex');
-  const [copied, setCopied] = useState('');
+  const { file, label } = FORMATS.find((f) => f.key === format);
   const text = citations[format];
 
-  const copy = () =>
-    navigator.clipboard.writeText(text).then(
-      () => setCopied('Copied!'),
-      () => setCopied('Failed to copy')
-    );
-
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex justify-between items-center flex-wrap gap-4">
-        <div className="flex flex-row gap-3 flex-wrap" role="tablist" aria-label="Citation format">
-          {FORMATS.map(({ key, label }) => (
+    <div className="rounded-md bg-greypalette-600/40 dark:bg-blackpalette-600 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex gap-1" role="group" aria-label="Citation format">
+          {FORMATS.map((f) => (
             <button
-              key={key}
-              role="tab"
-              aria-selected={format === key}
-              className={`${baseBtn} ${
-                format === key
-                  ? 'bg-blackpalette-900 border-blackpalette-900 text-whitepalette dark:bg-lime dark:border-lime dark:text-blackpalette-900'
-                  : 'border-blackpalette-900/20 dark:border-white/20 hover:border-cerise dark:hover:border-lime'
+              key={f.key}
+              type="button"
+              aria-pressed={format === f.key}
+              onClick={() => setFormat(f.key)}
+              className={`px-3 py-1 rounded-sm ${
+                format === f.key ? 'bg-lime text-blackpalette-900' : 'hover:bg-whitepalette/60 dark:hover:bg-white/10'
               }`}
-              onClick={() => {
-                setFormat(key);
-                setCopied('');
-              }}
             >
-              {label}
+              {f.label}
             </button>
           ))}
         </div>
-        <button
-          className={`${baseBtn} border-blackpalette-900/20 dark:border-white/20 hover:border-cerise dark:hover:border-lime`}
-          onClick={copy}
-        >
-          {copied || 'Copy'}
-        </button>
+        <div className="flex gap-4">
+          <CopyButton key={format} text={text} label="Copy" />
+          {file && (
+            <a href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`} download={`${id}.${file}`}>
+              Download .{file}
+            </a>
+          )}
+        </div>
       </div>
-      <pre className="whitespace-pre-wrap break-words text-sm font-modernMono bg-blackpalette-900/5 dark:bg-white/5 p-4 rounded">
+      <pre aria-label={`${label} citation`} className={`mt-4 whitespace-pre-wrap break-words text-sm ${format === 'apa' ? 'font-modern text-base' : 'font-modernMono'}`}>
         {text}
       </pre>
     </div>

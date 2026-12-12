@@ -1,16 +1,16 @@
-import HomeIcons from '../home/home-icons';
+import ProfileLinks from '../home/profile-links';
 import { CONTACT_EMAIL } from '../../../lib/site';
 
 function ContactsLayout() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 pt-8 pb-32 flex flex-col gap-10">
+    <div className="mx-auto w-full max-w-3xl px-6 pb-32 flex flex-col gap-6">
       <a
         href={`mailto:${CONTACT_EMAIL}`}
-        className="self-start text-xl sm:text-3xl md:text-4xl tracking-tight break-all"
+        className="self-start text-lg break-all"
       >
         {CONTACT_EMAIL}
       </a>
-      <HomeIcons />
+      <ProfileLinks />
     </div>
   );
 }

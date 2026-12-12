@@ -1,5 +1,5 @@
 import PageTitle from '../../components/ui/layout/page-title';
-import PublicationsLayout from '../../components/page-components/publications/publications-layout';
+import PublicationsContent from '../../components/page-components/publications/publications-content';
 import Seo from '../../components/seo/seo';
 import { getPublications } from '../../lib/content';
 import { SITE_URL } from '../../lib/site';
@@ -27,21 +27,24 @@ function Publications({ publications }) {
         jsonLd={jsonLd}
       />
       <PageTitle title="Publications" />
-      <PublicationsLayout publications={publications} />
+      <PublicationsContent publications={publications} />
     </>
   );
 }
 
 export async function getStaticProps() {
   const publications = await getPublications();
-  // The list only needs the APA string; keep the page payload small.
+  // No abstracts or other formats here, to keep the page payload small.
   return {
     props: {
-      publications: publications.map(({ id, title, year, citations }) => ({
+      publications: publications.map(({ id, title, authors, year, venue, links, citations }) => ({
         id,
         title,
+        authors,
         year,
-        citations: { apa: citations.apa },
+        venue,
+        links,
+        bibtex: citations.bibtex,
       })),
     },
   };
