@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DocumentWindow from '../../components/ui/windows/document-window';
 import Seo from '../../components/seo/seo';
 import Authors from '../../components/page-components/publications/authors';
 import CiteBox from '../../components/page-components/publications/cite-box';
@@ -67,7 +68,7 @@ function PublicationPage({ pub }) {
         {abstract && <meta name="citation_abstract" content={abstract} />}
       </Seo>
 
-      <article className="mx-auto w-full max-w-3xl px-6 pt-10 pb-32">
+      <DocumentWindow title={pub.id} closeHref="/publications">
         <Link href="/publications">All publications</Link>
         <h1 className="mt-6 text-3xl leading-tight">{title}</h1>
         <p className="mt-4">
@@ -96,7 +97,7 @@ function PublicationPage({ pub }) {
         )}
         <h2 className="mt-10 mb-3 text-lg">Cite this paper</h2>
         <CiteBox id={pub.id} citations={pub.citations} />
-      </article>
+      </DocumentWindow>
     </>
   );
 }

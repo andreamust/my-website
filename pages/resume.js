@@ -13,10 +13,10 @@ function Resume(props) {
         description="Resume of Andrea Poltronieri: ML Music Data Scientist at Apple, music information retrieval researcher, PhD in Computer Science and Engineering (University of Bologna), previously postdoc at the Music Technology Group (UPF)."
         path="/resume"
       />
-      <PageTitle title="Resume" wide />
+      <PageTitle title="Resume" />
       <ResumeNetwork resume={resume} />
       {/* Phones: the same entries as a plain list. */}
-      <div className="md:hidden flex flex-col gap-12 px-6 pt-4 pb-32">
+      <div className="md:hidden flex flex-col gap-12 px-6 pt-8 pb-32">
         {resume.map((entry) => (
           <ResumeEntry key={`${entry.yearStart}-${entry.title}`} entry={entry} />
         ))}

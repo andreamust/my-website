@@ -43,7 +43,7 @@ function Node({ x, y, label, side, active, selected, onSelect, onPreview, descri
         className={`block h-2.5 w-2.5 rounded-full border transition-colors duration-200 ${
           active
             ? 'bg-cerise border-cerise dark:bg-lime dark:border-lime'
-            : 'bg-paper dark:bg-ink border-blackpalette-900/50 dark:border-white/50 group-hover:border-cerise dark:group-hover:border-lime'
+            : 'bg-paper dark:bg-blackpalette-600 border-blackpalette-900/50 dark:border-white/50 group-hover:border-cerise dark:group-hover:border-lime'
         } ${selected ? 'ring-4 ring-cerise/20 dark:ring-lime/20' : ''}`}
       />
       <span
@@ -129,8 +129,8 @@ function ResumeNetwork({ resume }) {
   edges.sort((a, b) => a.on - b.on);
 
   return (
-    <div className="hidden md:grid lg:grid-cols-[3fr,2fr] gap-10 lg:gap-14 mx-auto w-full max-w-7xl px-6 pb-32">
-      <div className="lg:sticky lg:top-8 self-start">
+    <div className="hidden md:grid lg:grid-cols-[3fr,2fr] gap-10 lg:gap-14 mx-auto w-full max-w-7xl px-6 pt-8 pb-32">
+      <div className="lg:sticky lg:top-24 self-start">
         <div className="relative h-5 mb-6 text-sm text-blackpalette-900/60 dark:text-greypalette-600/70" aria-hidden="true">
           <span className="absolute -translate-x-1/2" style={{ left: `${X.year}%` }}>Year</span>
           <span className="absolute -translate-x-1/2" style={{ left: `${X.type}%` }}>Type</span>

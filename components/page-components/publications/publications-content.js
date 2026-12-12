@@ -39,7 +39,7 @@ function PublicationsContent({ publications }) {
   const years = [...new Set(publications.map((p) => p.year))];
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 pb-32 flex flex-col gap-12">
+    <div className="mx-auto w-full max-w-3xl px-6 pt-10 pb-32 flex flex-col gap-12">
       {years.map((year) => (
         <section key={year} aria-labelledby={`y-${year}`}>
           <h2 id={`y-${year}`} className="mb-5">

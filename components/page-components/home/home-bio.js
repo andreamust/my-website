@@ -11,8 +11,8 @@ const BIOS = [
 function HomeBio() {
   const [level, setLevel] = useState(2);
   return (
-    <div className="mt-10">
-      <label className="flex items-center gap-4 text-sm">
+    <div className="w-full max-w-3xl flex flex-col items-center">
+      <label className="w-56 text-sm">
         Bio length
         <input
           type="range"
@@ -20,10 +20,11 @@ function HomeBio() {
           max={BIOS.length - 1}
           value={level}
           onChange={(e) => setLevel(Number(e.target.value))}
-          className="bio-range w-44"
+          className="bio-range mt-1 block w-full"
         />
       </label>
-      <p className="mt-5 text-lg leading-relaxed" aria-live="polite">
+      {/* Reserved height, so that the portrait stays put when the text grows. */}
+      <p className="mt-6 md:min-h-[9rem] text-center text-lg leading-relaxed" aria-live="polite">
         {BIOS[level]}
       </p>
     </div>

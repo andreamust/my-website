@@ -10,9 +10,7 @@ function Contact() {
         description="Get in touch with Andrea Poltronieri, music information retrieval researcher and ML Music Data Scientist at Apple."
         path="/contact"
       />
-      <PageTitle title="Get in touch">
-        I&apos;m happy to talk about music information retrieval, harmony and collaborations.
-      </PageTitle>
+      <PageTitle title="Contact" />
       <ContactsLayout />
     </>
   );

@@ -41,7 +41,7 @@ function Dropdown(props) {
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="origin-top-left absolute left-0 mt-1 w-56 p-1 rounded-md shadow-lg bg-blackpalette-600 z-50">
+        <Menu.Items className="origin-top-left absolute left-0 mt-1 w-56 p-1 rounded-md shadow-lg bg-blackpalette-600 dark:bg-blackpalette-900 z-50">
           {dropdownElements &&
             dropdownElements.map((element) => (
               <Menu.Item key={element.name}>

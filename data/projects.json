@@ -14,7 +14,8 @@
         "symbolic music",
         "language models"
       ],
-      "paper": "https://arxiv.org/abs/2610.34247"
+      "paper": "https://arxiv.org/abs/2610.34247",
+      "sample": "clef:G2\nE5b voice:1\nwhole"
     },
     {
       "title": "Platform for human evaluation of generative models",
@@ -29,7 +30,9 @@
         "listening tests",
         "open source"
       ],
-      "paper": "https://arxiv.org/abs/2609.31392"
+      "paper": "https://arxiv.org/abs/2609.31392",
+      "image": "/images/panel.png",
+      "image_caption": "PANEL logo"
     },
     {
       "title": "LilyPond benchmark for large language models",
@@ -46,7 +49,8 @@
       ],
       "paper": "https://arxiv.org/abs/2606.08722",
       "zenodo": "https://zenodo.org/records/20267079",
-      "demo": "https://cscpadova.github.io/lilybench/"
+      "demo": "https://cscpadova.github.io/lilybench/",
+      "sample": "\\relative c' {\n  c4 e g c\n}"
     },
     {
       "title": "Human-written questions for music understanding",
@@ -61,7 +65,8 @@
         "benchmark"
       ],
       "paper": "https://aclanthology.org/2026.nlp4musa-1.9/",
-      "zenodo": "https://zenodo.org/records/18462523"
+      "zenodo": "https://zenodo.org/records/18462523",
+      "sample": "320 questions\nabout music"
     },
     {
       "title": "Open music audio representation model",
@@ -76,7 +81,9 @@
         "self-supervised learning",
         "audio"
       ],
-      "paper": "https://arxiv.org/abs/2507.03482"
+      "paper": "https://arxiv.org/abs/2507.03482",
+      "image": "/images/omar-rq.png",
+      "image_caption": "Omaro, the OMAR-RQ lobster"
     },
     {
       "title": "Decomposed Consonance-based Training for Improved Audio Chord Estimation",
@@ -127,7 +134,9 @@
         "knowledge engineering",
         "Semantic Web"
       ],
-      "paper": "https://doi.org/10.1007/978-3-031-78952-6_4"
+      "paper": "https://doi.org/10.1007/978-3-031-78952-6_4",
+      "image": "/images/neon-gpt.png",
+      "image_caption": "NeOn-GPT logo"
     },
     {
       "title": "The website you are looking at",
@@ -163,7 +172,7 @@
         "music similarity",
         "music segmentation"
       ],
-      "image": "https://raw.githubusercontent.com/smashub/harmory/main/assets/harmory_wide.png",
+      "image": "/images/harmory.png",
       "image_caption": "Harmory graph",
       "paper": "https://dl.acm.org/doi/pdf/10.1145/3543507.3587428",
       "zenodo": "https://zenodo.org/records/8021211"
@@ -190,7 +199,7 @@
         "multimodal",
         "multimodality"
       ],
-      "image": "https://raw.githubusercontent.com/smashub/choco/main/assets/lomir_workflow.png",
+      "image": "/images/choco.png",
       "image_caption": "ChoCo workflow",
       "paper": "https://www.nature.com/articles/s41597-023-02410-w",
       "zenodo": "https://zenodo.org/records/7706751"
@@ -212,7 +221,7 @@
         "music similarity",
         "harmonic similarity"
       ],
-      "image": "https://raw.githubusercontent.com/polifonia-project/lharp/master/etc/img/graph.png",
+      "image": "/images/lharp.png",
       "image_caption": "LHARP graph"
     }
   ]

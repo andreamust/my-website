@@ -3,7 +3,7 @@ import TopBarElements from './topbar-elements';
 
 function TopBar(props) {
   return (
-    <header className="absolute inset-x-0 top-0 h-12 md:h-9 z-50 flex items-center bg-blackpalette-600 text-whitepalette">
+    <header className="absolute inset-x-0 top-0 h-12 md:h-9 z-50 flex items-center bg-blackpalette-600 dark:bg-blackpalette-900 text-whitepalette">
       <Link
         href="/"
         className="ml-4 no-underline font-modernBold text-sm text-whitepalette dark:text-whitepalette whitespace-nowrap"

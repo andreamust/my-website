@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import DocumentWindow from '../../components/ui/windows/document-window';
 import Seo from '../../components/seo/seo';
 import ProjectLinks from '../../components/page-components/projects/project-links';
 import { displayTitle } from '../../components/page-components/projects/projects-content';
@@ -31,16 +32,16 @@ function ProjectPage({ project }) {
         image={project.image ? absoluteUrl(project.image) : undefined}
         jsonLd={jsonLd}
       />
-      <article className="mx-auto w-full max-w-3xl px-6 pt-10 pb-32">
+      <DocumentWindow title={displayTitle(project.short_title)} closeHref="/projects">
         <Link href="/projects">All projects</Link>
         <h1 className="mt-6 text-3xl leading-tight">{displayTitle(project.short_title)}</h1>
         <p className="mt-1 text-lg">{project.title}</p>
-        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-          <span>
-            {project.type}, {project.year}
-          </span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+          <p>
+            <strong>{project.year}</strong>, {project.type}
+          </p>
           <ProjectLinks project={project} />
-        </p>
+        </div>
         <p className="mt-6 leading-relaxed">{project.description}</p>
         {project.image && (
           <Image
@@ -50,11 +51,11 @@ function ProjectPage({ project }) {
             height={720}
             sizes="(min-width: 768px) 720px, 90vw"
             loading="eager"
-            className="mt-8 w-full h-auto bg-white"
+            className="mt-8 w-full h-auto max-h-96 object-contain bg-white"
           />
         )}
         {project.tags && <p className="mt-8 text-sm">Topics: {project.tags.join(', ')}</p>}
-      </article>
+      </DocumentWindow>
     </>
   );
 }

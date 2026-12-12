@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
-import NavbarButton from './navbar-button';
+import { useMotionValue } from 'framer-motion';
+import DockIcon from './dock-icon';
 
 const apps = [
   'Home',
@@ -10,33 +11,43 @@ const apps = [
   'Terminal',
 ];
 
-function Navbar(props) {
+function Navbar({ position, terminal, showTerminal }) {
   const { pathname } = useRouter();
-  const isActive = (app) =>
-    app === 'Home' ? pathname === '/' : pathname.startsWith(`/${app.toLowerCase()}`);
-  const bottom = props.position === 'bottom';
+  const bottom = position === 'bottom';
+  // Pointer position along the dock; Infinity while it is elsewhere.
+  const pointer = useMotionValue(Infinity);
+
+  const isActive = (app) => {
+    if (app === 'Terminal') return terminal;
+    return app === 'Home' ? pathname === '/' : pathname.startsWith(`/${app.toLowerCase()}`);
+  };
+
   return (
     <nav
       aria-label="Main"
-      className={
-        'sticky z-50 ' +
-        (bottom
-          ? 'row-start-5 col-start-1 col-end-13 self-end justify-self-stretch md:justify-self-center md:mb-3'
-          : 'col-start-11 col-end-13 row-start-1 row-end-6 self-center justify-self-end mr-3')
-      }
+      className={`fixed z-50 ${
+        bottom
+          ? 'bottom-2 inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2'
+          : 'right-2 top-1/2 -translate-y-1/2'
+      }`}
     >
       <ul
-        className={`list-none flex gap-1 p-1 bg-greypalette-600 dark:bg-blackpalette-600 md:rounded-lg ${
-          bottom ? 'flex-row' : 'flex-col'
+        onMouseMove={(e) => pointer.set(bottom ? e.clientX : e.clientY)}
+        onMouseLeave={() => pointer.set(Infinity)}
+        className={`list-none flex rounded-2xl backdrop-blur-md bg-greypalette-600/60 dark:bg-blackpalette-900/60 border border-white/50 dark:border-white/10 ${
+          bottom
+            ? 'h-16 items-end justify-around md:justify-center md:gap-12 px-3 md:px-10 pb-[11px]'
+            : 'w-16 flex-col items-end gap-6 py-7 pr-[11px]'
         }`}
       >
         {apps.map((app) => (
-          <NavbarButton
+          <DockIcon
             key={app}
             app={app}
-            terminal={props.terminal}
-            showTerminal={props.showTerminal}
+            bottom={bottom}
+            pointer={pointer}
             active={isActive(app)}
+            onClick={() => showTerminal(app === 'Terminal' ? !terminal : false)}
           />
         ))}
       </ul>

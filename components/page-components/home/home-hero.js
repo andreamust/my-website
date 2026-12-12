@@ -4,31 +4,28 @@ import HomeBio from './home-bio';
 
 function HomeHero() {
   return (
-    <div className="mx-auto w-full max-w-2xl px-6 pt-10 sm:pt-[14vh] pb-32">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
+    <div className="min-h-full flex flex-col items-center justify-center gap-10 px-6 pt-8 pb-28">
+      <div className="flex flex-col md:flex-row items-center gap-8 md:gap-14">
         <Image
           src="/images/AP_square.jpg"
           alt="Portrait of Andrea Poltronieri, music information retrieval researcher"
-          width={136}
-          height={136}
+          width={208}
+          height={208}
           priority
-          className="flex-none rounded-full w-28 h-28 sm:w-[136px] sm:h-[136px]"
+          className="rounded-full shadow-lg w-40 h-40 md:w-52 md:h-52"
         />
-        <div>
-          <h1 className="text-4xl sm:text-5xl leading-none">
+        <div className="flex flex-col items-center text-center">
+          <h1 className="text-5xl md:text-6xl leading-[0.9] md:leading-[0.9]">
             Andrea{' '}
             <br />
             Poltronieri
           </h1>
-          <p className="mt-4 leading-snug">
-            Music information retrieval researcher{' '}
-            <br />
-            ML Music Data Scientist at Apple
-          </p>
+          <p className="circle-sketch-highlight mt-6 font-modernMono text-2xl text-cerise dark:text-cerise-light">MIR Researcher</p>
+          <p className="mt-5">ML Music Data Scientist at Apple</p>
+          <ProfileLinks className="mt-6 justify-center" />
         </div>
       </div>
       <HomeBio />
-      <ProfileLinks className="mt-8" />
     </div>
   );
 }
