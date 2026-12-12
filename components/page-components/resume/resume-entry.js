@@ -1,12 +1,12 @@
 import ReactMarkdown from 'react-markdown';
 
 function ResumeEntry({ entry }) {
-  const { title, company, yearStart, yearEnd, content } = entry;
+  const { title, company, yearStart, yearEnd, dates, content } = entry;
   const end = yearEnd === 'present' ? 'present' : yearEnd;
   return (
     <article>
       <p className="text-sm tabular-nums text-blackpalette-600 dark:text-greypalette-600">
-        {yearStart === yearEnd ? yearStart : `${yearStart} – ${end}`}
+        {dates || (yearStart === yearEnd ? yearStart : `${yearStart} – ${end}`)}
       </p>
       <h2 className="mt-1 text-xl leading-snug">{title}</h2>
       <p className="mt-1 text-blackpalette-600 dark:text-greypalette-600">{company}</p>
