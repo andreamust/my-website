@@ -6,7 +6,7 @@ const FORMATS = [
   { key: 'ris', label: 'RIS' },
 ];
 
-const baseBtn = 'text-lg font-bold py-2 px-4 rounded transition-colors duration-200';
+const baseBtn = 'text-sm font-modernMono py-1.5 px-3 rounded-md border transition-colors duration-200';
 
 function CiteBox({ citations }) {
   const [format, setFormat] = useState('bibtex');
@@ -30,8 +30,8 @@ function CiteBox({ citations }) {
               aria-selected={format === key}
               className={`${baseBtn} ${
                 format === key
-                  ? 'bg-cerise text-whitepalette'
-                  : 'bg-lime text-blackpalette-900 hover:bg-cerise hover:text-whitepalette'
+                  ? 'bg-blackpalette-900 border-blackpalette-900 text-whitepalette dark:bg-lime dark:border-lime dark:text-blackpalette-900'
+                  : 'border-blackpalette-900/20 dark:border-white/20 hover:border-cerise dark:hover:border-lime'
               }`}
               onClick={() => {
                 setFormat(key);
@@ -43,13 +43,13 @@ function CiteBox({ citations }) {
           ))}
         </div>
         <button
-          className={`${baseBtn} bg-greypalette-600 dark:bg-whitepalette hover:bg-lime dark:text-blackpalette-900`}
+          className={`${baseBtn} border-blackpalette-900/20 dark:border-white/20 hover:border-cerise dark:hover:border-lime`}
           onClick={copy}
         >
           {copied || 'Copy'}
         </button>
       </div>
-      <pre className="whitespace-pre-wrap break-words text-sm font-modernMono bg-greypalette-400 dark:bg-blackpalette-900 dark:text-greypalette-400 p-4 rounded">
+      <pre className="whitespace-pre-wrap break-words text-sm font-modernMono bg-blackpalette-900/5 dark:bg-white/5 p-4 rounded">
         {text}
       </pre>
     </div>

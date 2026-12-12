@@ -36,7 +36,7 @@ function ProjectPage({ project }) {
         <nav aria-label="Breadcrumb" className="text-sm font-modernMono">
           <Link href="/projects">← All projects</Link>
         </nav>
-        <h1 className="text-2xl md:text-3xl font-modernBold underline decoration-wavy dark:text-blackpalette-900 decoration-lime decoration-2">
+        <h1 className="text-3xl md:text-4xl leading-tight tracking-tight font-modernBold">
           {project.title}
         </h1>
         <div className="relative w-full aspect-[2/1] bg-white rounded">
@@ -45,23 +45,25 @@ function ProjectPage({ project }) {
             alt={project.image_caption || `Overview of ${project.title}`}
             fill
             sizes="(min-width: 1280px) 50vw, 90vw"
+            loading="eager"
+            fetchPriority="high"
             className="object-contain rounded"
           />
         </div>
-        <h2 className="text-xl font-modernBold">Year</h2>
-        <p className="dark:text-blackpalette-900">{project.year}</p>
-        <h2 className="text-xl font-modernBold">Description</h2>
-        <p className="leading-relaxed dark:text-blackpalette-900">{project.description}</p>
+        <h2 className="text-lg font-modernBold pt-3">Year</h2>
+        <p >{project.year}</p>
+        <h2 className="text-lg font-modernBold pt-3">Description</h2>
+        <p className="leading-relaxed">{project.description}</p>
         {project.tags && (
           <ul className="list-none flex flex-wrap gap-2" aria-label="Topics">
             {project.tags.map((t) => (
-              <li key={t} className="font-modernMono text-xs bg-lime text-blackpalette-900 px-2 py-1 rounded">
+              <li key={t} className="font-modernMono text-xs border border-blackpalette-900/20 dark:border-white/20 px-2 py-1 rounded">
                 {t}
               </li>
             ))}
           </ul>
         )}
-        <h2 className="text-xl font-modernBold">Links</h2>
+        <h2 className="text-lg font-modernBold pt-3">Links</h2>
         <ProjectLinks project={project} size="w-10 h-10" />
       </StaticWindow>
     </>

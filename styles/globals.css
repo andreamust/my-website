@@ -4,7 +4,11 @@
 
 @layer base {
   .font-modernBold {
-    font-weight: 700;
+    font-weight: 500;
+  }
+  strong,
+  b {
+    font-weight: 500;
   }
   .sr-only-focusable:focus {
     @apply not-sr-only fixed top-2 left-2 z-[100] bg-lime text-blackpalette-900 px-3 py-2 rounded;
@@ -25,13 +29,17 @@
     @apply grid h-screen  grid-rows-5 grid-cols-12 m-0 p-0 border-0;
   }
   body {
-    @apply h-screen w-screen text-blackpalette-900 dark:text-greypalette-400 bg-whitepalette dark:bg-blackpalette-600;
+    @apply h-screen w-screen text-blackpalette-900 dark:text-greypalette-400 bg-paper dark:bg-ink antialiased;
   }
   main {
     @apply h-screen w-screen pt-12 md:pt-9 overflow-y-auto overflow-x-hidden selection:bg-lime selection:text-blackpalette-900;
   }
   a {
-    @apply underline text-cerise hover:font-bold;
+    @apply underline underline-offset-4 decoration-1 text-cerise;
+  }
+  /* :where keeps this at element specificity, so text-* utilities win. */
+  :where(.dark) a {
+    @apply text-cerise-light;
   }
   ul {
     @apply list-disc list-inside;
@@ -40,33 +48,19 @@
     @apply font-modern text-blackpalette-900 dark:text-greypalette-400;
   }
   h1 {
-    @apply font-modernBold text-blackpalette-900 dark:text-lime;
+    @apply font-modernBold text-blackpalette-900 dark:text-whitepalette;
   }
   h2 {
-    @apply font-modernBold text-blackpalette-900 dark:text-cerise;
+    @apply font-modernBold text-blackpalette-900 dark:text-whitepalette;
   }
   h3 {
-    @apply font-modernBold text-blackpalette-900 dark:text-cerise;
+    @apply font-modernBold text-blackpalette-900 dark:text-whitepalette;
   }
   h4 {
-    @apply font-modernBold text-blackpalette-900 dark:text-cerise;
+    @apply font-modernBold text-blackpalette-900 dark:text-whitepalette;
   }
   h5 {
-    @apply font-modernBold text-blackpalette-900 dark:text-cerise;
-  }
-
-  /* Desktop wallpaper: lime & cerise glows over a dot grid. */
-  body {
-    background-image: radial-gradient(ellipse 55% 45% at 12% 8%, rgb(181 245 20 / 0.22), transparent 60%),
-      radial-gradient(ellipse 50% 45% at 92% 88%, rgb(201 44 172 / 0.16), transparent 60%),
-      radial-gradient(rgb(12 14 7 / 0.08) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
-    background-attachment: fixed;
-  }
-  .dark body {
-    background-image: radial-gradient(ellipse 55% 45% at 12% 8%, rgb(181 245 20 / 0.12), transparent 60%),
-      radial-gradient(ellipse 50% 45% at 92% 88%, rgb(201 44 172 / 0.18), transparent 60%),
-      radial-gradient(rgb(255 253 253 / 0.06) 1px, transparent 1px);
+    @apply font-modernBold text-blackpalette-900 dark:text-whitepalette;
   }
 
   /* Hide scrollbar for Chrome, Safari and Opera */
@@ -80,43 +74,38 @@
     scrollbar-width: none; /* Firefox */
   }
 
-  .circle-sketch-highlight {
-    position: relative;
-    left: 0.5em;
+  .bio-range {
+    appearance: none;
+    height: 20px;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    cursor: pointer;
   }
-  .circle-sketch-highlight:before {
-    content: '';
-    z-index: -1;
-    left: -0.5em;
-    top: -0.1em;
-    border-width: 3px;
-    border-style: solid;
-    border-color: #b5f514;
-    position: absolute;
-    border-right-color: transparent;
-    width: 115%;
-    height: 110%;
-    transform: rotate(2deg);
-    opacity: 0.7;
-    border-radius: 50%;
-    padding: 0.1em 0.25em;
+  .bio-range::-webkit-slider-thumb {
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 9999px;
+    background: #c92cac;
   }
-  .circle-sketch-highlight:after {
-    content: '';
-    z-index: -1;
-    left: -0.5em;
-    top: 0.1em;
-    padding: 0.1em 0.25em;
-    border-width: 3px;
-    border-style: solid;
-    border-color: #b5f514;
-    border-left-color: transparent;
-    border-top-color: transparent;
-    position: absolute;
-    width: 115%;
-    height: 110%;
-    transform: rotate(-1deg);
-    opacity: 0.7;
-    border-radius: 50%;
+  .bio-range::-moz-range-thumb {
+    height: 14px;
+    width: 14px;
+    border: 0;
+    border-radius: 9999px;
+    background: #c92cac;
+  }
+  .dark .bio-range::-webkit-slider-thumb {
+    background: #b5f514;
+  }
+  .dark .bio-range::-moz-range-thumb {
+    background: #b5f514;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c92cac;
+    outline-offset: 3px;
+  }
+  .dark :focus-visible {
+    outline-color: #b5f514;
   }
 }

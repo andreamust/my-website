@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 
-const fmt = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Madrid',
+// Created lazily on the client, so it uses the visitor's time zone.
+const getFormat = () => new Intl.DateTimeFormat('en-GB', {
   weekday: 'short',
   hour: '2-digit',
   minute: '2-digit',
 });
 
-/** Menu-bar clock showing the time where I am (Barcelona). */
+/** Menu-bar clock (visitor's local time). */
 function Clock() {
   const [now, setNow] = useState(null);
 
   useEffect(() => {
+    const fmt = getFormat();
     const tick = () => setNow(fmt.format(new Date()));
     const first = setTimeout(tick, 0);
     const id = setInterval(tick, 30_000);
@@ -22,8 +23,8 @@ function Clock() {
   }, []);
 
   return (
-    <span className="hidden sm:inline font-modernMono text-xs tabular-nums" title="Local time in Barcelona">
-      <span className="text-lime">BCN</span> {now ?? ' '.repeat(9)}
+    <span className="hidden sm:inline font-modernMono text-xs tabular-nums">
+      {now ?? ' '.repeat(9)}
     </span>
   );
 }

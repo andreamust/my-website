@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { MdZoomOutMap } from 'react-icons/md';
 
 function HighlightedCitation({ text, title }) {
   const [before, after = ''] = text.split('Poltronieri, A.');
@@ -8,11 +7,11 @@ function HighlightedCitation({ text, title }) {
   return (
     <>
       {before}
-      <span className="font-modernBold text-blackpalette-900 dark:text-whitepalette underline decoration-wavy decoration-lime decoration-2">
+      <span className="font-modernBold text-blackpalette-900 dark:text-whitepalette underline decoration-lime decoration-2 underline-offset-4">
         Poltronieri, A.
       </span>
       {mid}
-      <span className="font-modernBold">{title}</span>
+      <span className="font-modernBold text-blackpalette-900 dark:text-whitepalette group-hover:text-cerise dark:group-hover:text-lime transition-colors">{title}</span>
       {end}
     </>
   );
@@ -27,21 +26,20 @@ function PublicationsContent({ publications }) {
   const years = Object.keys(byYear).sort((a, b) => b - a);
 
   return (
-    <div className="flex flex-col items-start gap-10 w-11/12 lg:w-9/12 xl:w-7/12">
+    <div className="mx-auto w-full max-w-4xl px-6 flex flex-col gap-12">
       {years.map((year) => (
-        <section key={year} className="flex flex-col gap-8 w-full" aria-labelledby={`y-${year}`}>
-          <h2 id={`y-${year}`} className="text-2xl self-center font-bold circle-sketch-highlight">
+        <section key={year} className="grid md:grid-cols-[6rem,1fr] gap-3" aria-labelledby={`y-${year}`}>
+          <h2 id={`y-${year}`} className="text-xl md:sticky md:top-6 self-start md:pt-5">
             {year}
           </h2>
-          <ol className="list-none flex flex-col gap-4">
+          <ol className="list-none border-t border-blackpalette-900/10 dark:border-white/10">
             {byYear[year].map((pub) => (
-              <li key={pub.id}>
+              <li key={pub.id} className="border-b border-blackpalette-900/10 dark:border-white/10">
                 <Link
                   href={`/publications/${pub.id}`}
-                  className="group flex gap-4 items-start no-underline hover:font-normal rounded-xl border border-blackpalette-900/10 dark:border-white/10 bg-whitepalette/70 dark:bg-blackpalette-900/50 backdrop-blur-md p-4 md:p-5 hover:border-cerise hover:-translate-y-0.5 hover:shadow-lg transition"
+                  className="group block py-5 no-underline"
                 >
-                  <MdZoomOutMap aria-hidden="true" className="flex-none mt-1 w-5 h-5 fill-cerise group-hover:scale-125 transition-transform" />
-                  <p className="font-modern">
+                  <p className="leading-relaxed text-blackpalette-600 dark:text-greypalette-600">
                     <HighlightedCitation text={pub.citations.apa} title={pub.title} />
                   </p>
                 </Link>

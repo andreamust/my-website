@@ -22,7 +22,7 @@ function WindowTerminal() {
   const commands = {
     whoami: 'Andrea Poltronieri',
     whatdoido:
-      'Postdoctoral researcher in Music Information Retrieval at the Music Technology Group (UPF, Barcelona).',
+      'Music information retrieval researcher, currently ML Music Data Scientist at Apple.',
     help: (
       <span>
         <strong>clear</strong> - clears the console. <br />

@@ -72,11 +72,11 @@ function PublicationPage({ pub }) {
         <nav aria-label="Breadcrumb" className="text-sm font-modernMono">
           <Link href="/publications">← All publications</Link>
         </nav>
-        <h1 className="text-2xl md:text-3xl font-modernBold dark:text-blackpalette-900 underline decoration-wavy decoration-lime decoration-4 underline-offset-4">
+        <h1 className="text-3xl md:text-4xl leading-tight tracking-tight font-modernBold">
           {pub.title}
         </h1>
-        <h2 className="text-xl font-modernBold">Authors</h2>
-        <p className="text-md dark:text-blackpalette-900">
+        <h2 className="text-lg font-modernBold pt-3">Authors</h2>
+        <p className="text-md">
           {authors.map((name, i) => (
             <span key={i}>
               {name === 'Andrea Poltronieri' ? <strong>{name}</strong> : name}
@@ -84,15 +84,15 @@ function PublicationPage({ pub }) {
             </span>
           ))}
         </p>
-        <h2 className="text-xl font-modernBold">Published in</h2>
-        <p className="text-md italic dark:text-blackpalette-900">
+        <h2 className="text-lg font-modernBold pt-3">Published in</h2>
+        <p className="text-md italic">
           {venue || 'To be published'}
           {pub.year ? ` (${pub.year})` : ''}
         </p>
         {pub.abstract && (
           <>
-            <h2 className="text-xl font-modernBold">Abstract</h2>
-            <p className="text-md leading-relaxed dark:text-blackpalette-900">{pub.abstract}</p>
+            <h2 className="text-lg font-modernBold pt-3">Abstract</h2>
+            <p className="text-md leading-relaxed">{pub.abstract}</p>
           </>
         )}
         {pub.URL && (
@@ -100,12 +100,12 @@ function PublicationPage({ pub }) {
             href={pub.URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start no-underline text-lg bg-cerise hover:bg-lime text-whitepalette hover:text-blackpalette-900 hover:font-normal font-bold py-2 px-4 rounded"
+            className="self-start no-underline rounded-md px-4 py-2 bg-blackpalette-900 text-whitepalette dark:bg-whitepalette dark:text-blackpalette-900 hover:bg-cerise dark:hover:bg-lime transition-colors"
           >
             Read the paper ↗
           </a>
         )}
-        <h2 className="text-xl font-modernBold">Cite</h2>
+        <h2 className="text-lg font-modernBold pt-3">Cite</h2>
         <CiteBox citations={pub.citations} />
       </StaticWindow>
     </>

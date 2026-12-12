@@ -16,7 +16,7 @@ function TopBar(props) {
   const appName = APP_NAMES[section] || 'Finder';
 
   return (
-    <header className="absolute inset-x-0 top-0 h-12 md:h-9 z-50 flex items-center bg-blackpalette-900/90 backdrop-blur-xl border-b border-white/10 text-whitepalette">
+    <header className="absolute inset-x-0 top-0 h-12 md:h-9 z-50 flex items-center bg-blackpalette-900 border-b border-white/10 text-whitepalette">
       <Link
         href="/"
         aria-label="Andrea Poltronieri — home"

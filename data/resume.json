@@ -1,84 +1,128 @@
 {
   "resume": [
     {
-      "title": "Postdoctoral Researcher",
-      "type": ["work"],
-      "yearStart": 2024,
+      "title": "ML Music Data Scientist",
+      "short": "ML Music Data Scientist, Apple",
+      "type": [
+        "work"
+      ],
+      "yearStart": 2026,
       "yearEnd": "present",
+      "company": "Apple",
+      "content": "Machine learning and data science for music."
+    },
+    {
+      "title": "Postdoctoral Researcher",
+      "type": [
+        "work"
+      ],
+      "yearStart": 2024,
+      "yearEnd": 2026,
       "company": "Music Technology Group, Universitat Pompeu Fabra",
-      "content": "Postdoctoral researcher at the Music Technology Group of the Universitat Pompeu Fabra, Barcelona, Spain. The research activity concerns the development of a multimodal foundational model for music understanding, combining audio and symbolic representations.\n * Supervisor: [Martín Rocamora](https://rocamora.uy/)"
+      "content": "Postdoctoral researcher at the Music Technology Group of the Universitat Pompeu Fabra, Barcelona, Spain. The research concerned the development of a multimodal foundational model for music understanding, combining audio and symbolic representations.\n * Supervisor: [Martín Rocamora](https://rocamora.uy/)",
+      "short": "Postdoc, MTG"
     },
     {
       "title": "Computer Science Instructor",
-      "type": ["work"],
+      "type": [
+        "work"
+      ],
       "yearStart": 2024,
       "yearEnd": 2024,
       "company": "Aldini Valeriani Foundation",
-      "content": "Instructor for the course *Security of systems and infrastructures based on LINUX technologies* at the Aldini Valeriani Foundation, Bologna. The main topics of the course include:\n * Introduction to Linux\n * Bash scripting\n * Networks foundamentals\n * Security in Linux systems"
+      "content": "Instructor for the course *Security of systems and infrastructures based on LINUX technologies* at the Aldini Valeriani Foundation, Bologna. The main topics of the course include:\n * Introduction to Linux\n * Bash scripting\n * Networks foundamentals\n * Security in Linux systems",
+      "short": "Instructor, Aldini Valeriani"
     },
     {
       "title": "Visiting Researcher",
-      "type": ["work", "study"],
+      "type": [
+        "work",
+        "study"
+      ],
       "yearStart": 2023,
       "yearEnd": 2024,
       "company": "Music Technology Group, Universitat Pompeu Fabra",
-      "content": "Visiting researcher at the Music Technology Group of the Universitat Pompeu Fabra, Barcelona, Spain. The research visit concerns the multimodal analysis of harmonic data (audio and symbolic) with the aim of creating a fundational model for muisc harmony understanding.\n * Supervisor: [Martín Rocamora](https://rocamora.uy/)\n"
+      "content": "Visiting researcher at the Music Technology Group of the Universitat Pompeu Fabra, Barcelona, Spain. The research visit concerned the multimodal analysis of harmonic data (audio and symbolic) with the aim of creating a foundational model for music harmony understanding.\n * Supervisor: [Martín Rocamora](https://rocamora.uy/)\n",
+      "short": "Visiting researcher, MTG"
     },
     {
       "title": "Tutor",
-      "type": ["work"],
+      "type": [
+        "work"
+      ],
       "yearStart": 2021,
       "yearEnd": 2025,
       "company": "University of Bologna, LILEC",
-      "content": "Tutor of the course *Information Technology Skills (LM)*, for the Master’s degree courses of Italian Culture and Language for Foreigners and Modern, Post-Colonial and Comparative Literatures at the Department of Modern Languages, Literatures, and Cultures, held by Prof. Valentina Presutti. The main tutoring activities included:\n * The preparation of slides and teaching materials for the course;\n * Teaching classes; \n * Exam preparation."
+      "content": "Tutor of the course *Information Technology Skills (LM)*, for the Master’s degree courses of Italian Culture and Language for Foreigners and Modern, Post-Colonial and Comparative Literatures at the Department of Modern Languages, Literatures, and Cultures, held by Prof. Valentina Presutti. The main tutoring activities included:\n * The preparation of slides and teaching materials for the course;\n * Teaching classes; \n * Exam preparation.",
+      "short": "Tutor, Univ. of Bologna"
     },
     {
       "title": "PhD student",
-      "type": ["work", "study"],
+      "type": [
+        "work",
+        "study"
+      ],
       "yearStart": 2021,
       "yearEnd": 2025,
       "company": "University of Bologna",
-      "content": "Ph.D.financed by Polifonia, an European project founded by the *EU Horizon2020 Programme*.The main objective of the Ph.D. is to recognise and extract recurring musical patterns of different nature (melodic, harmonic, rhythmic) that have a musicological and/or perceptual relevance. By means of the interaction between technologies used in the field of Music Information Retrieval and the Semantic Web, the aim is to identify such patterns taking into account both signal-related aspects (DSP) and different types of symbolic notation.\n * Supervisor: Prof. [Valentina Presutti](https://www.unibo.it/sitoweb/valentina.presutti/en)."
+      "content": "Ph.D. financed by Polifonia, a European project founded by the *EU Horizon2020 Programme*. The main objective of the Ph.D. is to recognise and extract recurring musical patterns of different nature (melodic, harmonic, rhythmic) that have a musicological and/or perceptual relevance. By means of the interaction between technologies used in the field of Music Information Retrieval and the Semantic Web, the aim is to identify such patterns taking into account both signal-related aspects (DSP) and different types of symbolic notation.\n * Supervisor: Prof. [Valentina Presutti](https://www.unibo.it/sitoweb/valentina.presutti/en).",
+      "short": "PhD, Computer Science"
     },
     {
       "title": "Research assistant",
-      "type": ["other"],
+      "type": [
+        "other"
+      ],
       "yearStart": 2021,
       "yearEnd": 2021,
       "company": "University of Bologna, LILEC",
-      "content": "Researcher within the project *ArCo4Science* (MiBACT). The research project involves the study of computational approach for analysing large repositories of music content expressed in heterogeneous formats with the aim of identifying and formally representing common and significant patterns that are indicative of music identity and culture."
+      "content": "Researcher within the project *ArCo4Science* (MiBACT). The research project involves the study of computational approach for analysing large repositories of music content expressed in heterogeneous formats with the aim of identifying and formally representing common and significant patterns that are indicative of music identity and culture.",
+      "short": "Research assistant"
     },
     {
       "title": "Conversation Designer",
-      "type": ["work"],
+      "type": [
+        "work"
+      ],
       "yearStart": 2020,
       "yearEnd": 2021,
       "company": "Heres S.r.l.",
-      "content": "Company working on chatbot development at enterprise-level. Within the company, I was responsible for the management and implementation of conversational flows and NLP algorithms.\n\n Responsabilities:\n * Design and development of conversational flows\n * Natural Language Processing algorithms development\n * Project management and customer relations\n * Research and product development."
+      "content": "Company working on chatbot development at enterprise-level. Within the company, I was responsible for the management and implementation of conversational flows and NLP algorithms.\n\n Responsibilities:\n * Design and development of conversational flows\n * Natural Language Processing algorithms development\n * Project management and customer relations\n * Research and product development.",
+      "short": "Conversation designer"
     },
     {
       "title": "Master in Digital Humanities and Digital Knowledge (DHDK)",
-      "type": ["study"],
+      "type": [
+        "study"
+      ],
       "yearStart": 2018,
       "yearEnd": 2020,
       "company": "University of Bologna, FICLIT",
-      "content": "* Grade: 110/110 with honour\n * Dissertation title: Using Semantic Technologies to support Music Representation Interoperability and Musicological Analysis\n * Supervisor: [Aldo Gangemi](https://www.unibo.it/sitoweb/aldo.gangemi)\n * Co-supervisor: [Albert Meroño Peñuela](https://www.albertmeronyo.org/)\n * Dissertation description: The dissertation aims to develop an ontology that can serve musicological research. This ontology proposes to make different types of musical representations interoperable and to describe an extended set of musicological features, previously extracted with algorithms implemented explicitly for this research."
+      "content": "* Grade: 110/110 with honour\n * Dissertation title: Using Semantic Technologies to support Music Representation Interoperability and Musicological Analysis\n * Supervisor: [Aldo Gangemi](https://www.unibo.it/sitoweb/aldo.gangemi)\n * Co-supervisor: [Albert Meroño Peñuela](https://www.albertmeronyo.org/)\n * Dissertation description: The dissertation aims to develop an ontology that can serve musicological research. This ontology proposes to make different types of musical representations interoperable and to describe an extended set of musicological features, previously extracted with algorithms implemented explicitly for this research.",
+      "short": "MA, Digital Humanities"
     },
     {
       "title": "Bachelor in Drama, Arts and Music Studies (DAMS)",
-      "type": ["study"],
+      "type": [
+        "study"
+      ],
       "yearStart": 2015,
       "yearEnd": 2018,
       "company": "University of Bologna, DAR",
-      "content": "* Dissertation title: Il “caso Gobatti”, un esempio di “fanatismo” nei Teatri d'opera italiani di fine Ottocento\n * Supervisor: [Anna Scalfaro](https://www.unibo.it/sitoweb/anna.scalfaro/en)\n"
+      "content": "* Dissertation title: Il “caso Gobatti”, un esempio di “fanatismo” nei Teatri d'opera italiani di fine Ottocento\n * Supervisor: [Anna Scalfaro](https://www.unibo.it/sitoweb/anna.scalfaro/en)\n",
+      "short": "BA, Music Studies"
     },
     {
       "title": "Rock Guitar Academy - CCR Course",
-      "type": ["other", "study"],
+      "type": [
+        "other",
+        "study"
+      ],
       "yearStart": 2012,
       "yearEnd": 2015,
       "company": "Rock Guitar Academy",
-      "content": "Diploma in rock and pop guitar. At the Rock Guitar Academy I could deepen my knowledge of guitar technique, composition, sight reading and music theory."
+      "content": "Diploma in rock and pop guitar. At the Rock Guitar Academy I could deepen my knowledge of guitar technique, composition, sight reading and music theory.",
+      "short": "Rock Guitar Academy"
     }
   ]
 }

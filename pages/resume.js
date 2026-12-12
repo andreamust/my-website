@@ -1,28 +1,27 @@
 import Seo from '../components/seo/seo';
-import ResumeLayout from "../components/page-components/resume/resume-layout";
-import ResumeLayoutMobile from "../components/page-components/resume/resume-layout-mobile";
+import ResumeNetwork from '../components/page-components/resume/resume-network';
+import ResumeEntry from '../components/page-components/resume/resume-entry';
 import { getResume } from "../lib/content";
 import PageTitle from "../components/ui/layout/page-title";
-import useMobile from "../components/utils/mobile";
 
 function Resume(props) {
-  let isMobile = useMobile();
-
   const { resume } = props;
   return (
     <>
       <Seo
         title="Resume"
-        description="Resume of Andrea Poltronieri: postdoc at the Music Technology Group (UPF), PhD in Computer Science and Engineering (University of Bologna), research visits and teaching in music information retrieval."
+        description="Resume of Andrea Poltronieri: ML Music Data Scientist at Apple, music information retrieval researcher, PhD in Computer Science and Engineering (University of Bologna), previously postdoc at the Music Technology Group (UPF)."
         path="/resume"
       />
-      <div className="flex flex-col h-full overflow-hidden">
-        <PageTitle title={"Resume"} />
-        {isMobile ? (
-          <ResumeLayoutMobile resume={resume} />
-        ) : (
-          <ResumeLayout resume={resume} />
-        )}
+      <PageTitle title="Resume" wide>
+        <a href="/cv/CV-Andrea_Poltronieri.pdf">Download the PDF</a>
+      </PageTitle>
+      <ResumeNetwork resume={resume} />
+      {/* Phones: the same entries as a plain list. */}
+      <div className="md:hidden flex flex-col gap-12 px-6 pt-4 pb-32">
+        {resume.map((entry) => (
+          <ResumeEntry key={`${entry.yearStart}-${entry.title}`} entry={entry} />
+        ))}
       </div>
     </>
   );

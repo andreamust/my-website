@@ -8,16 +8,10 @@ function NavbarButton(props) {
   if (props.app === 'Terminal') {
     return (
       <motion.li
-        initial={{ opacity: 0, x: '50%', scale: 1.5 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        key={`app000${props.index}`}
-        transition={{
-          type: 'spring',
-          damping: 25,
-          stiffness: 120,
-          delay: props.index / 6,
-        }}
-        className="md:flex flex-col flex-none w-10 h-10 items-center place-content-end hidden text-blackpalette-900"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="md:flex flex-col flex-none w-10 h-10 items-center justify-center hidden text-blackpalette-900"
       >
         <button
           onClick={() => props.showTerminal(!props.terminal)}
@@ -36,15 +30,10 @@ function NavbarButton(props) {
     return (
       <motion.li
         onClick={() => props.showTerminal(false)}
-        initial={{ opacity: 0, x: '50%', scale: 1.5 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        transition={{
-          type: 'spring',
-          damping: 25,
-          stiffness: 120,
-          delay: props.index / 6,
-        }}
-        className="flex flex-col flex-none w-10 h-10 items-center place-content-end text-blackpalette-900"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="flex flex-col flex-none w-10 h-10 items-center justify-center text-blackpalette-900"
       >
         <Link
           href={targetPage}

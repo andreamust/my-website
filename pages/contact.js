@@ -7,13 +7,13 @@ function Contact() {
     <>
       <Seo
         title="Contact"
-        description="Get in touch with Andrea Poltronieri, music information retrieval researcher at the Music Technology Group, Universitat Pompeu Fabra (Barcelona)."
+        description="Get in touch with Andrea Poltronieri, music information retrieval researcher and ML Music Data Scientist at Apple."
         path="/contact"
       />
-      <div className="flex flex-col h-full">
-        <PageTitle title={'Contact'} />
-        <ContactsLayout />
-      </div>
+      <PageTitle title="Get in touch">
+        I&apos;m happy to talk about music information retrieval, harmony and collaborations.
+      </PageTitle>
+      <ContactsLayout />
     </>
   );
 }
