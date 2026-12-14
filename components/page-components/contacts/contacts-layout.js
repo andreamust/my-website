@@ -9,7 +9,7 @@ function ContactsLayout() {
       </p>
       <a
         href={`mailto:${CONTACT_EMAIL}`}
-        className="font-modernMono text-lg sm:text-2xl break-all"
+        className="font-modernMono text-base sm:text-3xl md:text-4xl break-all"
       >
         {CONTACT_EMAIL}
       </a>

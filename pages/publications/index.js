@@ -1,4 +1,4 @@
-import PageTitle from '../../components/ui/layout/page-title';
+import PageTitle, { titleAction } from '../../components/ui/layout/page-title';
 import PublicationsContent from '../../components/page-components/publications/publications-content';
 import Seo from '../../components/seo/seo';
 import { getPublications } from '../../lib/content';
@@ -26,7 +26,11 @@ function Publications({ publications }) {
         path="/publications"
         jsonLd={jsonLd}
       />
-      <PageTitle title="Publications" />
+      <PageTitle title="Publications">
+        <a href="/publications.bib" download="poltronieri.bib" className={titleAction}>
+          All as .bib
+        </a>
+      </PageTitle>
       <PublicationsContent publications={publications} />
     </>
   );

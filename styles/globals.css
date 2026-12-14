@@ -74,29 +74,28 @@
     scrollbar-width: none; /* Firefox */
   }
 
-  /* Hand-drawn lime circle around the role on the homepage. */
-  .circle-sketch-highlight {
-    position: relative;
-    z-index: 0;
+  /* Hand-drawn lime circle, see components/ui/sketch-circle.js */
+  .sketch-stroke {
+    stroke-dasharray: 1;
+    animation: sketch 0.9s 0.15s cubic-bezier(0.5, 0, 0.3, 1) backwards;
   }
-  .circle-sketch-highlight::before,
-  .circle-sketch-highlight::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -0.15em -0.6em;
-    border: 3px solid #b5f514;
-    border-radius: 50%;
-    opacity: 0.7;
+  @keyframes sketch {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
-  .circle-sketch-highlight::before {
-    border-right-color: transparent;
-    transform: rotate(2deg);
+  /* Papers and projects open like a window on the desktop. */
+  .window-open {
+    animation: window-open 0.2s ease-out;
   }
-  .circle-sketch-highlight::after {
-    border-left-color: transparent;
-    border-top-color: transparent;
-    transform: translateY(0.15em) rotate(-1deg);
+  @keyframes window-open {
+    from {
+      transform: scale(0.94);
+      opacity: 0;
+    }
   }
 
   .bio-range {

@@ -1,10 +1,13 @@
-// Writes public/sitemap.xml. Runs automatically before every `npm run build`.
+// Writes public/sitemap.xml and public/publications.bib. Runs automatically before every `npm run build`.
 import fs from 'fs/promises';
 import { SITE_URL, slugify } from '../lib/site.mjs';
 
 const read = (file) => fs.readFile(new URL(`../data/${file}`, import.meta.url), 'utf8');
 
-const papers = [...(await read('publications.bib')).matchAll(/^@\w+\{([^,\s]+),/gm)].map((m) => m[1]);
+const bib = await read('publications.bib');
+await fs.writeFile(new URL('../public/publications.bib', import.meta.url), bib);
+
+const papers = [...bib.matchAll(/^@\w+\{([^,\s]+),/gm)].map((m) => m[1]);
 const { projects } = JSON.parse(await read('projects.json'));
 
 const urls = [

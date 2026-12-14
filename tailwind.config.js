@@ -6,6 +6,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Large windows that also have the height for the big homepage.
+        tall: { raw: '(min-width: 1024px) and (min-height: 820px)' },
+      },
       backdropBlur: {
         xs: '2px',
       },

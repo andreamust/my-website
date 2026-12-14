@@ -4,15 +4,22 @@ import ProjectLinks from './project-links';
 
 export const displayTitle = (t) => t.replace('_', '.');
 
-function Thumbnail({ project }) {
+function Cover({ project, eager }) {
   if (project.image) {
     return (
-      <Image src={project.image} alt="" fill sizes="(min-width: 640px) 144px, 90vw" className="object-contain bg-white" />
+      <Image
+        src={project.image}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 480px, 92vw"
+        loading={eager ? 'eager' : 'lazy'}
+        className="object-contain bg-white p-3"
+      />
     );
   }
-  // No picture yet: show a bit of the project itself.
+  // No picture: show a bit of what the project works with, as in the terminal.
   return (
-    <span className="h-full flex items-center justify-center px-2 text-center whitespace-pre-line font-modernMono text-sm leading-snug bg-greypalette-600 text-blackpalette-900">
+    <span className="h-full flex items-center justify-center px-5 whitespace-pre font-modernMono text-base leading-relaxed bg-blackpalette-900 text-lime">
       {project.sample}
     </span>
   );
@@ -20,30 +27,30 @@ function Thumbnail({ project }) {
 
 function ProjectsContent({ projects }) {
   return (
-    <ul className="list-none mx-auto w-full max-w-3xl px-5 pt-10 pb-32 flex flex-col gap-7">
-      {projects.map((project) => (
+    <ul className="list-none mx-auto w-full max-w-5xl px-5 pt-10 pb-32 grid md:grid-cols-2 gap-7">
+      {projects.map((project, i) => (
         <li
           key={project.slug}
-          className="flex flex-col sm:flex-row gap-5 p-4 border-[1.5px] border-blackpalette-900 dark:border-lime rounded"
+          className="relative flex flex-col overflow-hidden rounded-lg border-[1.5px] border-blackpalette-900 dark:border-lime transition-shadow hover:ring-4 hover:ring-lime focus-within:ring-4 focus-within:ring-lime"
         >
-          <Link
-            href={`/projects/${project.slug}`}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="relative flex-none w-full h-40 sm:w-36 sm:h-36 rounded overflow-hidden no-underline"
-          >
-            <Thumbnail project={project} />
-          </Link>
-          <div className="flex-1 flex flex-col">
+          <div className="relative h-52 border-b-[1.5px] border-blackpalette-900 dark:border-lime">
+            <Cover project={project} eager={i < 4} />
+          </div>
+          <div className="flex-1 flex flex-col p-5">
             <h2 className="text-2xl leading-tight">
-              <Link href={`/projects/${project.slug}`}>{displayTitle(project.short_title)}</Link>
+              {/* The link covers the whole card; the icons below sit above it. */}
+              <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                {displayTitle(project.short_title)}
+              </Link>
             </h2>
-            <p className="mt-2 mb-4">{project.title}</p>
-            <div className="mt-auto flex items-end justify-between gap-4">
+            <p className="mt-2 mb-5">{project.title}</p>
+            <div className="mt-auto flex items-center justify-between gap-4 min-h-[2rem]">
               <p>
                 <strong>{project.year}</strong>, {project.type}
               </p>
-              <ProjectLinks project={project} />
+              <div className="relative z-10">
+                <ProjectLinks project={project} />
+              </div>
             </div>
           </div>
         </li>

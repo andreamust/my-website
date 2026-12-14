@@ -24,7 +24,7 @@ function HomeBio() {
         />
       </label>
       {/* Reserved height, so that the portrait stays put when the text grows. */}
-      <p className="mt-6 md:min-h-[9rem] text-center text-lg leading-relaxed" aria-live="polite">
+      <p className="mt-5 tall:min-h-[9rem] text-center text-lg leading-relaxed" aria-live="polite">
         {BIOS[level]}
       </p>
     </div>

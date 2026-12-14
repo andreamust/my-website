@@ -10,7 +10,7 @@ function Authors({ authors }) {
     return (
       <Fragment key={name}>
         {separator}
-        {family === ME ? <strong>{name}</strong> : name}
+        {family === ME ? <strong className="underline decoration-wavy decoration-lime decoration-2 underline-offset-4">{name}</strong> : name}
       </Fragment>
     );
   });

@@ -1,28 +1,35 @@
 import Image from 'next/image';
 import ProfileLinks from './profile-links';
 import HomeBio from './home-bio';
+import SketchCircle from '../../ui/sketch-circle';
 
 function HomeHero() {
   return (
-    <div className="min-h-full flex flex-col items-center justify-center gap-10 px-6 pt-8 pb-28">
-      <div className="flex flex-col md:flex-row items-center gap-8 md:gap-14">
-        <Image
-          src="/images/AP_square.jpg"
-          alt="Portrait of Andrea Poltronieri, music information retrieval researcher"
-          width={208}
-          height={208}
-          priority
-          className="rounded-full shadow-lg w-40 h-40 md:w-52 md:h-52"
-        />
+    <div className="min-h-full flex flex-col items-center justify-center gap-8 tall:gap-10 px-6 pt-10 md:pt-6 pb-24">
+      <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16 lg:gap-20">
+        <div className="relative flex-none">
+          <Image
+            src="/images/AP_square.jpg"
+            alt="Portrait of Andrea Poltronieri, music information retrieval researcher"
+            width={272}
+            height={272}
+            priority
+            className="rounded-full w-44 h-44 md:w-56 md:h-56 tall:w-[17rem] tall:h-[17rem]"
+          />
+          <SketchCircle width={300} height={300} stroke={6} className="-inset-[7%] h-[114%] w-[114%]" />
+        </div>
         <div className="flex flex-col items-center text-center">
-          <h1 className="text-5xl md:text-6xl leading-[0.9] md:leading-[0.9]">
+          <h1 className="text-[3.4rem] md:text-7xl tall:text-8xl leading-[0.86] md:leading-[0.86] tall:leading-[0.86] tracking-tight">
             Andrea{' '}
             <br />
             Poltronieri
           </h1>
-          <p className="circle-sketch-highlight mt-6 font-modernMono text-2xl text-cerise dark:text-cerise-light">MIR Researcher</p>
-          <p className="mt-5">ML Music Data Scientist at Apple</p>
-          <ProfileLinks className="mt-6 justify-center" />
+          <p className="relative mt-7 tall:mt-8 font-modernMono text-2xl tall:text-3xl text-cerise dark:text-cerise-light">
+            MIR Researcher
+            <SketchCircle className="-inset-x-6 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+3rem)]" />
+          </p>
+          <p className="mt-5 text-lg">ML Music Data Scientist at Apple</p>
+          <ProfileLinks className="mt-5 justify-center" />
         </div>
       </div>
       <HomeBio />

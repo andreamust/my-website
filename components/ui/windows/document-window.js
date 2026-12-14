@@ -10,7 +10,7 @@ function DocumentWindow({ title, closeHref, children }) {
   return (
     <div className="px-3 sm:px-6 pt-6 md:pt-10 pb-32">
       <article
-        className={`mx-auto w-full rounded-xl overflow-hidden bg-whitepalette dark:bg-ink border border-black/10 dark:border-black/50 shadow-2xl transition-[max-width] duration-200 ${
+        className={`window-open mx-auto w-full rounded-xl overflow-hidden bg-whitepalette dark:bg-ink border border-black/10 dark:border-black/50 shadow-2xl transition-[max-width] duration-200 ${
           wide ? 'max-w-7xl' : 'max-w-4xl'
         }`}
       >

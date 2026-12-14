@@ -15,7 +15,7 @@
         "language models"
       ],
       "paper": "https://arxiv.org/abs/2610.34247",
-      "sample": "clef:G2\nE5b voice:1\nwhole"
+      "sample": "clef:G2 key:-3 time:4/4\nE5b voice:1 whole\nbar"
     },
     {
       "title": "Platform for human evaluation of generative models",
@@ -50,7 +50,7 @@
       "paper": "https://arxiv.org/abs/2606.08722",
       "zenodo": "https://zenodo.org/records/20267079",
       "demo": "https://cscpadova.github.io/lilybench/",
-      "sample": "\\relative c' {\n  c4 e g c\n}"
+      "sample": "\\relative c' {\n  \\time 4/4\n  c4 e g c\n}"
     },
     {
       "title": "Human-written questions for music understanding",
@@ -66,7 +66,7 @@
       ],
       "paper": "https://aclanthology.org/2026.nlp4musa-1.9/",
       "zenodo": "https://zenodo.org/records/18462523",
-      "sample": "320 questions\nabout music"
+      "sample": "320 questions\nabout music, written\nby humans"
     },
     {
       "title": "Open music audio representation model",
