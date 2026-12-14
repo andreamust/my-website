@@ -11,7 +11,7 @@ const BIOS = [
 function HomeBio() {
   const [level, setLevel] = useState(2);
   return (
-    <div className="w-full max-w-3xl flex flex-col items-center">
+    <div className="w-full max-w-3xl huge:max-w-4xl flex flex-col items-center">
       <label className="w-56 text-sm">
         Bio length
         <input
@@ -24,7 +24,7 @@ function HomeBio() {
         />
       </label>
       {/* Reserved height, so that the portrait stays put when the text grows. */}
-      <p className="mt-5 tall:min-h-[9rem] text-center text-lg leading-relaxed" aria-live="polite">
+      <p className="mt-5 tall:min-h-[9rem] text-center text-lg huge:text-xl leading-relaxed" aria-live="polite">
         {BIOS[level]}
       </p>
     </div>

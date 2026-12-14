@@ -20,14 +20,13 @@ const ICONS = {
 };
 
 const BASE = 40; // resting size of an icon, in px
-const PEAK = 64; // size right under the pointer
 const REACH = 150; // distance at which the effect fades out
 
 /**
  * One dock app. Like in macOS, it grows with the distance to the pointer, so
  * the neighbours of the hovered icon grow a little too.
  */
-function DockIcon({ app, bottom, pointer, active, onClick }) {
+function DockIcon({ app, bottom, pointer, peak, active, onClick }) {
   const slot = useRef(null);
   const [label, setLabel] = useState(false);
   const still = useReducedMotion();
@@ -38,7 +37,7 @@ function DockIcon({ app, bottom, pointer, active, onClick }) {
     if (still || !box || !Number.isFinite(p)) return BASE;
     const centre = bottom ? box.left + box.width / 2 : box.top + box.height / 2;
     const d = Math.min(Math.abs(p - centre) / REACH, 1);
-    return BASE + (PEAK - BASE) * Math.cos((d * Math.PI) / 2) ** 2;
+    return BASE + (peak - BASE) * Math.cos((d * Math.PI) / 2) ** 2;
   });
   const size = useSpring(target, { stiffness: 380, damping: 28, mass: 0.3 });
 

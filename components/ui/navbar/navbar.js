@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { useMotionValue } from 'framer-motion';
 import DockIcon from './dock-icon';
+import useMagnification, { MAGNIFICATION } from '../../utils/use-magnification';
 
 const apps = [
   'Home',
@@ -14,6 +15,7 @@ const apps = [
 function Navbar({ position, terminal, showTerminal }) {
   const { pathname } = useRouter();
   const bottom = position === 'bottom';
+  const [magnification] = useMagnification();
   // Pointer position along the dock; Infinity while it is elsewhere.
   const pointer = useMotionValue(Infinity);
 
@@ -27,8 +29,8 @@ function Navbar({ position, terminal, showTerminal }) {
       aria-label="Main"
       className={`fixed z-50 ${
         bottom
-          ? 'bottom-2 inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2'
-          : 'right-2 top-1/2 -translate-y-1/2'
+          ? 'bottom-2 inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 short:bottom-1 short:scale-75 short:origin-bottom'
+          : 'right-2 top-1/2 -translate-y-1/2 short:scale-75 short:origin-right'
       }`}
     >
       <ul
@@ -46,6 +48,7 @@ function Navbar({ position, terminal, showTerminal }) {
             app={app}
             bottom={bottom}
             pointer={pointer}
+            peak={MAGNIFICATION[magnification]}
             active={isActive(app)}
             onClick={() => showTerminal(app === 'Terminal' ? !terminal : false)}
           />

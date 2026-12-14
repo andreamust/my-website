@@ -1,16 +1,17 @@
 import ReactMarkdown from 'react-markdown';
 
-function ResumeEntry({ entry }) {
+/** `children` goes between the heading and the description. */
+function ResumeEntry({ entry, children }) {
   const { title, company, yearStart, yearEnd, dates, content } = entry;
-  const end = yearEnd === 'present' ? 'present' : yearEnd;
   return (
     <article>
-      <p className="text-sm tabular-nums text-blackpalette-600 dark:text-greypalette-600">
-        {dates || (yearStart === yearEnd ? yearStart : `${yearStart} – ${end}`)}
+      <p className="font-modernMono text-sm">
+        {dates || (yearStart === yearEnd ? yearStart : `${yearStart} – ${yearEnd}`)}
       </p>
-      <h2 className="mt-1 text-xl leading-snug">{title}</h2>
-      <p className="mt-1 text-blackpalette-600 dark:text-greypalette-600">{company}</p>
-      <div className="mt-4 max-w-prose flex flex-col gap-3 leading-relaxed [&_ul]:list-outside [&_ul]:pl-5 [&_li]:pl-1">
+      <h2 className="mt-1 text-2xl leading-tight">{title}</h2>
+      <p className="mt-1">{company}</p>
+      {children}
+      <div className="mt-5 max-w-prose flex flex-col gap-3 leading-relaxed [&_ul]:list-outside [&_ul]:pl-5 [&_li]:pl-1">
         <ReactMarkdown>{content}</ReactMarkdown>
       </div>
     </article>

@@ -3,8 +3,10 @@ import Dropdown from './dropdown';
 import ThemeChanger from './theme-changer';
 import { BsReverseLayoutSidebarInsetReverse } from 'react-icons/bs';
 import { playSound } from '../../utils/sound';
+import useMagnification, { MAGNIFICATION } from '../../utils/use-magnification';
 
 function TopBarElements(props) {
+  const [magnification, setMagnification] = useMagnification();
   let navPositionSwitch = props.navPosition === 'bottom' ? 'top' : 'bottom';
   let SoundIcon = props.soundState ? BiVolumeFull : BiVolumeMute;
 
@@ -15,8 +17,8 @@ function TopBarElements(props) {
 
   return (
     <div className="flex flex-col h-max content-center z-50 text-whitepalette text-sm">
-      <div className="flex flex-row items-center ml-1 mr-4 justify-between z-50">
-        <div className="invisible md:visible flex-row gap-3 justify-center pl-3 ">
+      <div className="flex flex-row items-center ml-1 mr-4 justify-end md:justify-between z-50">
+        <div className="hidden md:block pl-3">
           <Dropdown
             dropdownElements={[
               {
@@ -29,6 +31,13 @@ function TopBarElements(props) {
                 handler: props.soundHandler,
                 state: !props.soundState,
               },
+              ...Object.keys(MAGNIFICATION).map((name, i) => ({
+                name,
+                [i === 0 ? 'section' : 'group']: 'Dock magnification',
+                checked: name === magnification,
+                handler: setMagnification,
+                state: name,
+              })),
             ]}
           >
             Options

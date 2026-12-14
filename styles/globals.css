@@ -31,6 +31,14 @@
   body {
     @apply h-screen w-screen text-blackpalette-900 dark:text-greypalette-400 bg-paper dark:bg-blackpalette-600 antialiased;
   }
+  /* Phones: follow the visible area as the browser bars come and go. */
+  @supports (height: 100dvh) {
+    #__next,
+    body,
+    main {
+      height: 100dvh !important;
+    }
+  }
   main {
     @apply h-screen w-screen pt-12 md:pt-9 overflow-y-auto overflow-x-hidden selection:bg-lime selection:text-blackpalette-900;
   }

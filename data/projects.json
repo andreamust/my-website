@@ -18,41 +18,6 @@
       "sample": "clef:G2 key:-3 time:4/4\nE5b voice:1 whole\nbar"
     },
     {
-      "title": "Platform for human evaluation of generative models",
-      "short_title": "PANEL",
-      "link": "https://github.com/matteospanio/panel",
-      "description": "PANEL is an open-source, self-hosted web platform for studies where people rate or compare the outputs of AI models. Studies are written in the browser and shared as a single link, with audio, video, image and text stimuli, and the results are analysed online.",
-      "year": "2026",
-      "type": "software",
-      "tags": [
-        "human evaluation",
-        "generative models",
-        "listening tests",
-        "open source"
-      ],
-      "paper": "https://arxiv.org/abs/2609.31392",
-      "image": "/images/panel.png",
-      "image_caption": "PANEL logo"
-    },
-    {
-      "title": "LilyPond benchmark for large language models",
-      "short_title": "LilyBench",
-      "link": "https://github.com/CSCPadova/lilybench",
-      "description": "LilyBench evaluates how well large language models generate and understand music written in LilyPond. It includes a 200-prompt generation suite and ten understanding tasks, covering syntax, metadata, structure and music recognition.",
-      "year": "2026",
-      "type": "benchmark",
-      "tags": [
-        "LilyPond",
-        "symbolic music",
-        "large language models",
-        "benchmark"
-      ],
-      "paper": "https://arxiv.org/abs/2606.08722",
-      "zenodo": "https://zenodo.org/records/20267079",
-      "demo": "https://cscpadova.github.io/lilybench/",
-      "sample": "\\relative c' {\n  \\time 4/4\n  c4 e g c\n}"
-    },
-    {
       "title": "Human-written questions for music understanding",
       "short_title": "HumMusQA",
       "description": "HumMusQA is a dataset of 320 multiple-choice questions, written and validated by musically trained experts, that tests whether large audio-language models can perceive and interpret music.",

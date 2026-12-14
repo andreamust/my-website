@@ -19,12 +19,18 @@ function Resume(props) {
         </a>
       </PageTitle>
       <ResumeNetwork resume={resume} />
-      {/* Phones: the same entries as a plain list. */}
-      <div className="md:hidden flex flex-col gap-12 px-6 pt-8 pb-32">
+      {/* Phones: the same entries along a vertical line. */}
+      <ol className="md:hidden short:block mx-auto max-w-3xl list-none px-6 pt-8 pb-32">
         {resume.map((entry) => (
-          <ResumeEntry key={`${entry.yearStart}-${entry.title}`} entry={entry} />
+          <li
+            key={`${entry.yearStart}-${entry.title}`}
+            className="relative pl-7 pb-12 last:pb-0 border-l-2 border-greypalette-600 dark:border-greypalette-600/40"
+          >
+            <span aria-hidden="true" className="absolute -left-[9px] top-0.5 h-4 w-4 rounded-full bg-lime border-2 border-blackpalette-900" />
+            <ResumeEntry entry={entry} />
+          </li>
         ))}
-      </div>
+      </ol>
     </>
   );
 }
