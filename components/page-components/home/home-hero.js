@@ -28,8 +28,7 @@ function HomeHero() {
             MIR Researcher
             <SketchCircle className="-inset-x-6 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+3rem)]" />
           </p>
-          <p className="mt-5 short:mt-4 text-lg huge:text-xl">ML Music Data Scientist at Apple</p>
-          <ProfileLinks className="mt-5 short:mt-3 justify-center" />
+          <ProfileLinks className="mt-8 short:mt-6 justify-center" />
         </div>
       </div>
       <HomeBio />
