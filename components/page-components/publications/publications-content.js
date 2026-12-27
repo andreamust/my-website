@@ -1,59 +1,60 @@
-import { MdZoomOutMap } from "react-icons/md";
-import { useRouter } from "next/router";
-import Link from "next/link";
-import PublicationsModal from "./publications-modal";
-import { Fragment } from "react";
+import Link from 'next/link';
+import Authors from './authors';
+import CopyButton from './copy-button';
+import SketchCircle from '../../ui/sketch-circle';
 
-function PublicationsContent(props) {
-  const publications = props.publications.records;
-  const router = useRouter();
+function Publication({ pub }) {
+  const { pdf, arxiv, published, code } = pub.links;
+  return (
+    <li>
+      <h3 className="text-xl leading-snug">
+        <Link
+          href={`/publications/${pub.id}`}
+          className="no-underline hover:underline text-blackpalette-900 dark:text-whitepalette"
+        >
+          {pub.title}
+        </Link>
+      </h3>
+      <p className="mt-1">
+        <Authors authors={pub.authors} />
+      </p>
+      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+        <span>{pub.venue}</span>
+        {(pdf || arxiv || published) && (
+          <a href={pdf || arxiv || published} target="_blank" rel="noopener noreferrer" aria-label={`Read ${pub.title}`}>
+            {pdf ? 'PDF' : 'Paper'}
+          </a>
+        )}
+        {code && (
+          <a href={code} target="_blank" rel="noopener noreferrer" aria-label={`Code for ${pub.title}`}>
+            Code
+          </a>
+        )}
+        <CopyButton text={pub.bibtex} label="Copy BibTeX" />
+      </p>
+    </li>
+  );
+}
 
-  const findOpenPublication = () => {
-    return publications.find(
-      (publication) => publication.id === router.query.publication
-    );
-  };
-
-  const loadedYears = [];
+function PublicationsContent({ publications }) {
+  const years = [...new Set(publications.map((p) => p.year))];
 
   return (
-    <div className="flex flex-col items-start gap-10 w-11/12 lg:w-9/12 xl:w-7/12">
-      {[...publications].reverse().map((publication) => {
-        const output = publication._bibliography || "";
-        const year = publication.issued?.["date-parts"]?.[0]?.[0];
-        const title = publication.title;
-        const splitCitation = output.split("Poltronieri, A.");
-        const splitTitle = splitCitation[1]?.split(title) || ["", ""];
-        return (
-          <Fragment key={publication.id}>
-            {loadedYears.includes(year)
-              ? ""
-              : loadedYears.push(year) && (
-                  <h2 className="text-2xl self-center font-bold circle-sketch-highlight">
-                    {year}
-                  </h2>
-                )}
-            <div className="flex flex-row gap-7 items-center">
-              <Link href={"/publications/?publication=" + publication.id}>
-                <MdZoomOutMap className="w-6 h-6 fill-cerise hover:scale-150 transform transition duration-500 ease-in-out" />
-              </Link>
-              <p className="font-modern">
-                {splitCitation[0]}
-                <span className="font-modernBold text-blackpalette-900 dark:text-whitepalette underline decoration-wavy decoration-lime decoration-2">
-                  {" "}
-                  Poltronieri, Andrea
-                </span>
-                {splitTitle[0]}
-                <span className="font-modernBold">{title}</span>
-                {splitTitle[1]}
-              </p>
-            </div>
-          </Fragment>
-        );
-      })}
-      {router.query.publication && (
-        <PublicationsModal content={findOpenPublication()} router={router} />
-      )}
+    <div className="mx-auto w-full max-w-5xl px-6 pt-10 pb-32 flex flex-col gap-16">
+      {years.map((year) => (
+        <section key={year} aria-labelledby={`y-${year}`} className="md:grid md:grid-cols-[11rem,1fr] md:gap-8">
+          {/* The year stays in view while its papers scroll by. */}
+          <h2 id={`y-${year}`} className="relative self-start w-max mb-8 ml-3 md:sticky md:top-28 md:mt-1 text-4xl leading-none">
+            {year}
+            <SketchCircle width={150} height={64} className="-inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)]" />
+          </h2>
+          <ol className="list-none flex flex-col gap-9">
+            {publications.filter((p) => p.year === year).map((pub) => (
+              <Publication key={pub.id} pub={pub} />
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   );
 }

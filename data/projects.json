@@ -1,10 +1,60 @@
 {
   "projects": [
     {
+      "title": "MusicXML tokeniser for music language models",
+      "short_title": "MxlTok",
+      "link": "https://github.com/andreamust/MxlTok",
+      "description": "MxlTok turns MusicXML scores into token sequences for language models, and decodes the sequences back into MusicXML. It is the official tokeniser of our ISMIR 2026 paper, which compares MusicXML with MIDI and ABC representations across 26 models.",
+      "year": "2026",
+      "type": "library",
+      "tags": [
+        "music information retrieval",
+        "MusicXML",
+        "tokenisation",
+        "symbolic music",
+        "language models"
+      ],
+      "paper": "https://arxiv.org/abs/2610.34247",
+      "sample": "clef:G2 key:-3 time:4/4\nE5b voice:1 whole\nbar"
+    },
+    {
+      "title": "Human-written questions for music understanding",
+      "short_title": "HumMusQA",
+      "description": "HumMusQA is a dataset of 320 multiple-choice questions, written and validated by musically trained experts, that tests whether large audio-language models can perceive and interpret music.",
+      "year": "2026",
+      "type": "dataset",
+      "tags": [
+        "music information retrieval",
+        "audio-language models",
+        "question answering",
+        "benchmark"
+      ],
+      "paper": "https://aclanthology.org/2026.nlp4musa-1.9/",
+      "zenodo": "https://zenodo.org/records/18462523",
+      "sample": "320 questions\nabout music, written\nby humans"
+    },
+    {
+      "title": "Open music audio representation model",
+      "short_title": "OMAR-RQ",
+      "link": "https://github.com/MTG/omar-rq",
+      "description": "OMAR-RQ is an open foundation model for music audio, trained with self-supervision through masked token prediction. Its representations can be used for tasks such as music tagging, pitch estimation, chord recognition, beat tracking, segmentation and difficulty estimation.",
+      "year": "2025",
+      "type": "model",
+      "tags": [
+        "music information retrieval",
+        "foundation models",
+        "self-supervised learning",
+        "audio"
+      ],
+      "paper": "https://arxiv.org/abs/2507.03482",
+      "image": "/images/omar-rq.png",
+      "image_caption": "Omaro, the OMAR-RQ lobster"
+    },
+    {
       "title": "Decomposed Consonance-based Training for Improved Audio Chord Estimation",
       "short_title": "From Discord to Harmony",
       "link": "https://github.com/andreamust/consonance-ACE",
-      "description": "This paper introduces a method addressing annotator subjectivity and class imbalance in audio chord estimation (ACE). It proposes a consonance-informed distance metric, consonance-based label smoothing, and a decomposed model estimating root, bass and note activations separately. :contentReference[oaicite:1]{index=1}",
+      "description": "This paper introduces a method addressing annotator subjectivity and class imbalance in audio chord estimation (ACE). It proposes a consonance-informed distance metric, consonance-based label smoothing, and a decomposed model estimating root, bass and note activations separately.",
       "year": "2025",
       "type": "algorithm",
       "tags": [
@@ -19,10 +69,10 @@
       "paper": "https://arxiv.org/abs/2509.01588"
     },
     {
-      "title": "ChordSync: Conformer-Based Alignment of Chord Annotations to Music Audio",
+      "title": "Conformer-Based Alignment of Chord Annotations to Music Audio",
       "short_title": "ChordSync",
       "link": "https://github.com/andreamust/ChordSync",
-      "description": "A novel conformer-based model to align chord annotations to audio without requiring weak pre-alignment, enabling large-scale use of crowd-sourced chord data and improved chord estimation. :contentReference[oaicite:0]{index=0}",
+      "description": "A novel conformer-based model to align chord annotations to audio without requiring weak pre-alignment, enabling large-scale use of crowd-sourced chord data and improved chord estimation.",
       "year": "2024",
       "type": "algorithm",
       "tags": [
@@ -37,9 +87,26 @@
       "paper": "https://arxiv.org/abs/2408.00674"
     },
     {
+      "title": "Ontology learning with large language models",
+      "short_title": "NeOn-GPT",
+      "link": "https://github.com/andreamust/NEON-GPT",
+      "description": "NeOn-GPT is a pipeline that uses large language models to draft ontologies by following the NeOn methodology, from requirements and competency questions to the formal model.",
+      "year": "2024",
+      "type": "software",
+      "tags": [
+        "ontologies",
+        "large language models",
+        "knowledge engineering",
+        "Semantic Web"
+      ],
+      "paper": "https://doi.org/10.1007/978-3-031-78952-6_4",
+      "image": "/images/neon-gpt.png",
+      "image_caption": "NeOn-GPT logo"
+    },
+    {
       "title": "The website you are looking at",
       "short_title": "this_website",
-      "link": "https://github.com/andreamust/website/",
+      "link": "https://github.com/andreamust/my-website",
       "description": "This website is a collection of resources, tools, and datasets for music research and development. It has been developed in Next.js, and most of the components were developed from scratch. Still a work in progress!",
       "year": "2023",
       "type": "website",
@@ -70,7 +137,7 @@
         "music similarity",
         "music segmentation"
       ],
-      "image": "https://raw.githubusercontent.com/smashub/harmory/main/assets/harmory_wide.png",
+      "image": "/images/harmory.png",
       "image_caption": "Harmory graph",
       "paper": "https://dl.acm.org/doi/pdf/10.1145/3543507.3587428",
       "zenodo": "https://zenodo.org/records/8021211"
@@ -97,7 +164,7 @@
         "multimodal",
         "multimodality"
       ],
-      "image": "https://raw.githubusercontent.com/smashub/choco/main/assets/lomir_workflow.png",
+      "image": "/images/choco.png",
       "image_caption": "ChoCo workflow",
       "paper": "https://www.nature.com/articles/s41597-023-02410-w",
       "zenodo": "https://zenodo.org/records/7706751"
@@ -119,7 +186,7 @@
         "music similarity",
         "harmonic similarity"
       ],
-      "image": "https://raw.githubusercontent.com/polifonia-project/lharp/master/etc/img/graph.png",
+      "image": "/images/lharp.png",
       "image_caption": "LHARP graph"
     }
   ]

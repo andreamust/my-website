@@ -1,60 +1,42 @@
-import ResumeLayout from "../components/page-components/resume/resume-layout";
-import ResumeLayoutMobile from "../components/page-components/resume/resume-layout-mobile";
-import fs from "fs/promises";
-import path from "path";
-import PageTitle from "../components/ui/layout/page-title";
-import Head from "next/head";
-import useMobile from "../components/utils/mobile";
-import { useEffect, useState } from "react";
+import Seo from '../components/seo/seo';
+import ResumeNetwork from '../components/page-components/resume/resume-network';
+import ResumeEntry from '../components/page-components/resume/resume-entry';
+import { getResume } from "../lib/content";
+import PageTitle, { titleAction } from "../components/ui/layout/page-title";
 
 function Resume(props) {
-  let isMobile = useMobile();
-
   const { resume } = props;
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   return (
     <>
-      <Head>
-        <title>Resume — Andrea Poltronieri</title>
-        <meta
-          name="description"
-          content="Academic resume of Andrea Poltronieri: education, research positions, publications, and skills in music information retrieval and computer science."
-        />
-        <meta
-          name="keywords"
-          content="Andrea Poltronieri resume, CV, curriculum vitae, music information retrieval, computer science, University of Bologna"
-        />
-        <link rel="canonical" href="https://andreapoltronieri.com/resume" />
-        <meta property="og:title" content="Resume — Andrea Poltronieri" />
-        <meta
-          property="og:description"
-          content="Academic resume of Andrea Poltronieri: education, research positions, and skills in music information retrieval."
-        />
-        <meta property="og:url" content="https://andreapoltronieri.com/resume" />
-        <meta property="og:image" content="https://andreapoltronieri.com/images/ap.jpeg" />
-      </Head>
-      <div className="flex flex-col h-full overflow-hidden">
-        <PageTitle title={"Resume"} />
-        {isMobile ? (
-          <ResumeLayoutMobile resume={resume} />
-        ) : (
-          <ResumeLayout resume={resume} />
-        )}
-      </div>
+      <Seo
+        title="Resume"
+        description="Resume of Andrea Poltronieri: ML Music Data Scientist at Apple, music information retrieval researcher, PhD in Computer Science and Engineering (University of Bologna), previously postdoc at the Music Technology Group (UPF)."
+        path="/resume"
+      />
+      <PageTitle title="Resume">
+        <a href="/cv/CV-Andrea_Poltronieri.pdf" download className={titleAction}>
+          Download PDF
+        </a>
+      </PageTitle>
+      <ResumeNetwork resume={resume} />
+      {/* Phones: the same entries along a vertical line. */}
+      <ol className="md:hidden short:block mx-auto max-w-3xl list-none px-6 pt-8 pb-32">
+        {resume.map((entry) => (
+          <li
+            key={`${entry.yearStart}-${entry.title}`}
+            className="relative pl-7 pb-12 last:pb-0 border-l-2 border-greypalette-600 dark:border-greypalette-600/40"
+          >
+            <span aria-hidden="true" className="absolute -left-[9px] top-0.5 h-4 w-4 rounded-full bg-lime border-2 border-blackpalette-900" />
+            <ResumeEntry entry={entry} />
+          </li>
+        ))}
+      </ol>
     </>
   );
 }
 
 export async function getStaticProps() {
-  const filePath = path.join(process.cwd(), "data", "resume.json");
-  const resumeData = await fs.readFile(filePath);
-  const data = JSON.parse(resumeData);
-  return { props: { resume: data.resume } };
+  return { props: { resume: await getResume() } };
 }
 
 export default Resume;

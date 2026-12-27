@@ -1,40 +1,30 @@
-import HomeHero from "../components/page-components/home/home-hero";
-import HomeBio from "../components/page-components/home/home-bio";
-import Head from "next/head";
-import { Fragment } from "react";
+import HomeHero from '../components/page-components/home/home-hero';
+import Seo from '../components/seo/seo';
+import { SITE_NAME, SITE_URL, TAGLINE, DEFAULT_DESCRIPTION } from '../lib/site';
+
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${SITE_URL}/#profilepage`,
+  url: SITE_URL,
+  name: 'Andrea Poltronieri — Music Information Retrieval Researcher',
+  mainEntity: { '@id': `${SITE_URL}/#person` },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+};
 
 function Home() {
   return (
-    <Fragment>
-      <Head>
-        <title>Andrea Poltronieri — MIR Researcher</title>
-        <meta
-          name="description"
-          content="Andrea Poltronieri is a Music Information Retrieval researcher at the University of Bologna, working on computational musicology, semantic web, and AI."
-        />
-        <meta
-          name="keywords"
-          content="Andrea Poltronieri, music information retrieval, computational musicology, semantic web, ontology, machine learning, University of Bologna"
-        />
-        <link rel="canonical" href="https://andreapoltronieri.com" />
-        <meta property="og:title" content="Andrea Poltronieri — MIR Researcher" />
-        <meta
-          property="og:description"
-          content="Andrea Poltronieri is a Music Information Retrieval researcher at the University of Bologna, working on computational musicology, semantic web, and AI."
-        />
-        <meta property="og:url" content="https://andreapoltronieri.com" />
-        <meta property="og:image" content="https://andreapoltronieri.com/images/ap.jpeg" />
-        <meta name="twitter:title" content="Andrea Poltronieri — MIR Researcher" />
-        <meta
-          name="twitter:description"
-          content="Andrea Poltronieri is a Music Information Retrieval researcher at the University of Bologna."
-        />
-        <meta name="twitter:image" content="https://andreapoltronieri.com/images/ap.jpeg" />
-      </Head>
-      <HomeHero>
-        <HomeBio />
-      </HomeHero>
-    </Fragment>
+    <>
+      <Seo
+        title={TAGLINE}
+        fullTitle={`${SITE_NAME} · ${TAGLINE}`}
+        description={DEFAULT_DESCRIPTION}
+        path="/"
+        type="profile"
+        jsonLd={profileJsonLd}
+      />
+      <HomeHero />
+    </>
   );
 }
 

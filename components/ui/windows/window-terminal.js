@@ -1,7 +1,7 @@
 import { ReactTerminal } from 'react-terminal';
 import { useRouter } from 'next/router';
 import themes from './terminal/terminal-themes';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 function WindowTerminal() {
   const router = useRouter();
@@ -9,22 +9,24 @@ function WindowTerminal() {
   const validPages = ['home', 'resume', 'projects', 'publications', 'contact'];
 
   // theme changer
-  let [theme, setTheme] = useState('dark');
-  useEffect(() => {
-    const theme = window.localStorage.getItem('theme');
-    if (theme) {
-      setTheme(theme);
+  // The terminal is only ever rendered client-side (dynamic, ssr:false),
+  // so reading localStorage during initialisation is safe.
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem('theme') || 'dark';
+    } catch {
+      return 'dark';
     }
-  }, []);
+  });
 
   const commands = {
     whoami: 'Andrea Poltronieri',
-    whatdoido: 'I am a Ph.D. in Computer Science and Engineering',
+    whatdoido:
+      'Music information retrieval researcher, currently ML Music Data Scientist at Apple.',
     help: (
       <span>
         <strong>clear</strong> - clears the console. <br />
-        <strong>navigate &lt;PAGE&gt;</strong> - Navigate to a website&aposs;
-        page.
+        <strong>navigate &lt;PAGE&gt;</strong> - Navigate to a page of the website.
         <br />
         <strong>cd &lt;PAGE&gt;</strong> - Alias for navigate. <br />
         <strong>theme &lt;THEME&gt;</strong> - Changes the theme of the

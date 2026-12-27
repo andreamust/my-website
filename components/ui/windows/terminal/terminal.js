@@ -7,7 +7,7 @@ export default function Terminal(props) {
     // center the window
     <div className="absolute flex flex-col items-center justify-center h-screen w-screen">
       <BasicWindow
-        title={'andrea-poltronieiri/terminal'}
+        title={'andrea-poltronieri/terminal'}
         height={'h-[60vh]'}
         width={'w-[65vw]'}
         animate={true}

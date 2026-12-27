@@ -1,29 +1,24 @@
-import { motion } from 'framer-motion';
 import { BiVolumeFull, BiVolumeMute } from 'react-icons/bi';
 import Dropdown from './dropdown';
 import ThemeChanger from './theme-changer';
 import { BsReverseLayoutSidebarInsetReverse } from 'react-icons/bs';
-import useSound from 'use-sound';
-import { useEffect } from 'react';
+import { playSound } from '../../utils/sound';
+import useMagnification, { MAGNIFICATION } from '../../utils/use-magnification';
 
 function TopBarElements(props) {
+  const [magnification, setMagnification] = useMagnification();
   let navPositionSwitch = props.navPosition === 'bottom' ? 'top' : 'bottom';
   let SoundIcon = props.soundState ? BiVolumeFull : BiVolumeMute;
 
-  useEffect(() => {
-    const audio = new window.AudioContext();
-    audio.resume();
-  }, []);
-
-  const [playOn] = useSound('sounds/lamp_on.mp3', { volume: 1.0 });
-  const [playOff] = useSound('sounds/lamp_off.mp3', { volume: 1.0 });
-  const [playMove] = useSound('sounds/move.flac', { volume: 1.0 });
-  const [playSun] = useSound('sounds/sun.flac', { volume: 1.0 });
+  const playOn = () => playSound('lamp_on.mp3');
+  const playOff = () => playSound('lamp_off.mp3');
+  const playMove = () => playSound('move.flac');
+  const playSun = () => playSound('sun.flac');
 
   return (
-    <motion.div className="flex flex-col h-max content-center z-50 text-whitepalette">
-      <div className=" flex flex-row ml-3 mr-5 justify-between z-50">
-        <div className="invisible md:visible flex-row gap-3 justify-center pl-3 ">
+    <div className="flex flex-col h-max content-center z-50 text-whitepalette text-sm">
+      <div className="flex flex-row items-center ml-1 mr-4 justify-end md:justify-between z-50">
+        <div className="hidden md:block pl-3">
           <Dropdown
             dropdownElements={[
               {
@@ -36,19 +31,26 @@ function TopBarElements(props) {
                 handler: props.soundHandler,
                 state: !props.soundState,
               },
+              ...Object.keys(MAGNIFICATION).map((name, i) => ({
+                name,
+                [i === 0 ? 'section' : 'group']: 'Dock magnification',
+                checked: name === magnification,
+                handler: setMagnification,
+                state: name,
+              })),
             ]}
           >
             Options
           </Dropdown>
           <Dropdown
             dropdownElements={[
-              { name: 'Curriculum', link: 'cv/CV-Andrea_Poltronieri.pdf' },
+              { name: 'Curriculum', link: '/cv/CV-Andrea_Poltronieri.pdf' },
             ]}
           >
             Download
           </Dropdown>
         </div>
-        <div className="flex flex-row gap-4">
+        <div className="flex flex-row items-center gap-4">
           <button
             onClick={() => {
               props.soundHandler(!props.soundState);
@@ -56,7 +58,7 @@ function TopBarElements(props) {
             }}
             aria-label="Toggle sound"
           >
-            <SoundIcon className="h-8 w-8 md:h-6 md:w-6" />
+            <SoundIcon className="h-7 w-7 md:h-5 md:w-5" />
           </button>
           <button
             onClick={() => {
@@ -66,7 +68,7 @@ function TopBarElements(props) {
             aria-label="Change navbar position"
           >
             <BsReverseLayoutSidebarInsetReverse
-              className={`h-8 w-8 md:h-6 md:w-6 md:inline hidden ${
+              className={`h-7 w-7 md:h-5 md:w-5 md:inline hidden ${
                 navPositionSwitch === 'bottom'
                   ? ''
                   : 'rotate-90 transition-shadow'
@@ -83,7 +85,7 @@ function TopBarElements(props) {
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

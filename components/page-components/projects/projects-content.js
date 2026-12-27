@@ -1,107 +1,61 @@
-import Link from 'next/link';
-import { BsGithub } from 'react-icons/bs';
-import { SiZenodo } from 'react-icons/si';
-import { IoIosDocument } from 'react-icons/io';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
-import ProjectsModal from './projects-modal';
-import useMobile from '../../utils/mobile';
+import Link from 'next/link';
+import ProjectLinks from './project-links';
 
-function ProjectsContent(props) {
-  const isMobile = useMobile();
+export const displayTitle = (t) => t.replace('_', '.');
 
-  const projectList = props.projects.projects || []; // Ensure projectList is an array
-
-  const router = useRouter();
-
-  const findOpenProject = () => {
-    const project = projectList.projects.find(
-      (project) => project.short_title === router.query.project
+function Cover({ project, eager }) {
+  if (project.image) {
+    return (
+      <Image
+        src={project.image}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 480px, 92vw"
+        loading={eager ? 'eager' : 'lazy'}
+        className="object-contain bg-white p-3"
+      />
     );
-    return project;
-  };
-
+  }
+  // No picture: show a bit of what the project works with, as in the terminal.
   return (
-    <div className="flex flex-col items-center gap-8 mt-5 sm:mt-10">
-      {projectList.projects.map((project) => (
-        <div
-          key={project.short_title}
-          className="max-w-2xl w-full mx-auto h-48 border-blackpalette-900 dark:border-lime border-[1.5px] rounded overflow-hidden"
-        >
-          <div className="flex items-center p-4 h-full">
-            <div className="w-36 h-36 flex-shrink-0">
-              <Image
-                className="object-cover w-full h-full rounded"
-                src={project.image}
-                alt={`Image of the project ${project.short_title}`}
-                width={230}
-                height={200}
-              />
-            </div>
-            <div className="flex flex-col flex-grow p-4 ml-5">
-              <div className="flex justify-between pb-7">
-                <h1 className="text-2xl font-bold text-blackpalette-900 mb-2">
-                  <Link href={`/projects/?project=${project.short_title}`}>
-                    {project.short_title.replace('_', '.')}
-                  </Link>
-                </h1>
-                {!isMobile && (
-                  <h2 className="text-lg font-bold text-blackpalette-900 text-right">
-                    {project.title}
-                  </h2>
-                )}
-              </div>
-              <div className="flex flex-col sm:flex-row justify-between">
-                <div>
-                  <h3 className="text-lg font-bold text-blackpalette-900">
-                    {project.year}
-                  </h3>
-                  <h4 className="text-md font-bold text-blackpalette-900 underline decoration-lime decoration-wavy">
-                    {project.type}
-                  </h4>
-                </div>
-                <div className="flex gap-3 pt-4 sm:pt-0">
-                  {project.zenodo && (
-                    <a
-                      href={project.zenodo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 fill-blackpalette-900 dark:fill-whitepalette hover:scale-150 transform transition duration-500 ease-in-out self-center"
-                    >
-                      <SiZenodo className="w-full h-full" />
-                    </a>
-                  )}
-                  {project.link && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-6 h-6 fill-blackpalette-900 dark:fill-whitepalette hover:scale-150 transform transition duration-500 ease-in-out self-center"
-                    >
-                      <BsGithub className="w-full h-full" />
-                    </a>
-                  )}
+    <span className="h-full flex items-center justify-center px-5 whitespace-pre font-modernMono text-base leading-relaxed bg-blackpalette-900 text-lime">
+      {project.sample}
+    </span>
+  );
+}
 
-                  {project.paper && (
-                    <a
-                      href={project.paper}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-6 h-6 fill-blackpalette-900 dark:fill-whitepalette hover:scale-150 transform transition duration-500 ease-in-out self-center"
-                    >
-                      <IoIosDocument className="w-full h-full" />
-                    </a>
-                  )}
-                </div>
+function ProjectsContent({ projects }) {
+  return (
+    <ul className="list-none mx-auto w-full max-w-5xl px-5 pt-10 pb-32 grid md:grid-cols-2 gap-7">
+      {projects.map((project, i) => (
+        <li
+          key={project.slug}
+          className="relative flex flex-col overflow-hidden rounded-lg border-[1.5px] border-blackpalette-900 dark:border-lime transition-shadow hover:ring-4 hover:ring-lime focus-within:ring-4 focus-within:ring-lime"
+        >
+          <div className="relative h-52 border-b-[1.5px] border-blackpalette-900 dark:border-lime">
+            <Cover project={project} eager={i < 4} />
+          </div>
+          <div className="flex-1 flex flex-col p-5">
+            <h2 className="text-2xl leading-tight">
+              {/* The link covers the whole card; the icons below sit above it. */}
+              <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                {displayTitle(project.short_title)}
+              </Link>
+            </h2>
+            <p className="mt-2 mb-5">{project.title}</p>
+            <div className="mt-auto flex items-center justify-between gap-4 min-h-[2rem]">
+              <p>
+                <strong>{project.year}</strong>, {project.type}
+              </p>
+              <div className="relative z-10">
+                <ProjectLinks project={project} />
               </div>
             </div>
           </div>
-        </div>
+        </li>
       ))}
-      {router.query.project && (
-        <ProjectsModal content={findOpenProject()} router={router} />
-      )}
-    </div>
+    </ul>
   );
 }
 

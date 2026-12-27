@@ -1,32 +1,37 @@
-import Image from "next/image";
-import HomeIcons from "./home-icons";
+import Image from 'next/image';
+import ProfileLinks from './profile-links';
+import HomeBio from './home-bio';
+import SketchCircle from '../../ui/sketch-circle';
 
-function HomeHero(props) {
+function HomeHero() {
   return (
-    <div className="flex flex-col w-screen h-full gap-7 items-center justify-center pb-28 md:pb-16 lg:pb-16 md:pt-16 lg:pt-24">
-      <div className="flex flex-col md:flex-row items-center gap-8 md:gap-4 pb-5 w-8/12 md:w-9/12 lg:w-7/12 xl:w-6/12 2xl:w-5/12">
-        <div className="flex flex-col flex-initial w-1/2 items-center pt-10 md:pt-0">
-          <div className="h-64 w-64 relative rounded-full overflow-hidden shadow-lg">
-            <Image
-              src="/images/AP_square.jpg"
-              alt="Andrea Poltronieri"
-              fill
-              style={{ objectFit: "cover", objectPosition: "center" }}
-              priority={true}
-            />
-          </div>
+    <div className="min-h-full flex flex-col items-center justify-center gap-8 tall:gap-10 huge:gap-14 px-6 pt-10 md:pt-6 pb-24">
+      <div className="flex flex-col md:flex-row short:flex-row items-center gap-10 md:gap-16 lg:gap-20">
+        <div className="relative flex-none">
+          <Image
+            src="/images/AP_square.jpg"
+            alt="Portrait of Andrea Poltronieri, music information retrieval researcher"
+            width={272}
+            height={272}
+            priority
+            className="rounded-full w-44 h-44 md:w-56 md:h-56 tall:w-[17rem] tall:h-[17rem] huge:w-[22rem] huge:h-[22rem] short:w-36 short:h-36"
+          />
+          <SketchCircle width={300} height={300} stroke={6} className="-inset-[7%] h-[114%] w-[114%]" />
         </div>
-        <div className="flex flex-col flex-initial w-1/2 justify-center align-middle items-center gap-7 max-w-xl ">
-          <h1 className="font-modernBold text-7xl leading-[3.8rem] text-center ml-9 mr-9 md:ml-0 md:mr-0">
-            Andrea Poltronieri
+        <div className="flex flex-col items-center text-center">
+          <h1 className="text-[3.4rem] md:text-7xl tall:text-8xl huge:text-9xl short:text-5xl leading-[0.86] md:leading-[0.86] tall:leading-[0.86] huge:leading-[0.86] short:leading-[0.86] tracking-tight">
+            Andrea{' '}
+            <br />
+            Poltronieri
           </h1>
-          <h2 className="text-3xl text-center circle-sketch-highlight font-modernMono text-cerise">
+          <p className="relative mt-7 tall:mt-8 short:mt-5 font-modernMono text-2xl tall:text-3xl text-cerise dark:text-cerise-light">
             MIR Researcher
-          </h2>
-          <HomeIcons />
+            <SketchCircle className="-inset-x-6 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+3rem)]" />
+          </p>
+          <ProfileLinks className="mt-8 short:mt-6 justify-center" />
         </div>
       </div>
-      {props.children}
+      <HomeBio />
     </div>
   );
 }
